@@ -1,0 +1,14 @@
+﻿UTOREPUESTOS · INSTALACIÓN LOCAL EN XAMPP
+Versión 6ddcada07684fb12461402f50f13c765b4788f8f
+
+1. Descomprime este ZIP. Copia la carpeta "control inventarios" en htdocs de XAMPP.
+2. Inicia Apache y MySQL (MariaDB). Abre phpMyAdmin desde el panel de XAMPP.
+3. Crea una base vacía llamada proyecto_almacen con cotejamiento utf8mb4_general_ci. Selecciónala y, desde Importar, carga proyecto_almacen_instalacion.sql. El archivo incorpora las cuatro migraciones POLISH del checkpoint. Aplícalo solo a una instalación nueva o una base vacía dedicada.
+4. Como administrador de MariaDB, crea una cuenta de aplicación llamada utorepuestos_app, con host 127.0.0.1 y una contraseña propia. En phpMyAdmin puedes hacerlo desde Cuentas de usuario. Deja desmarcados los privilegios globales y las opciones de crear una base adicional. Importa permisos_aplicacion.sql con la cuenta administrativa después de crear la cuenta y cargar la base.
+5. Dentro de control inventarios/config, copia database.local.example.php y llama a la copia database.local.php. Escribe en su campo contrasena la contraseña elegida para utorepuestos_app. Si cambiaste el puerto de MariaDB, actualiza puerto. Conserva la plantilla y protege el archivo local. La cuenta SQL conecta PHP con MariaDB.
+6. Abre http://localhost/control%20inventarios/ desde el navegador. Si Apache usa otro puerto, añádelo después de localhost.
+7. Entra con una de las dos cuentas que aparecen en CREDENCIALES-DEMO.txt. Esas cuentas son para el formulario de Utorepuestos. La base incluye datos sintéticos de productos, inventarios, proveedores y asociaciones para probar órdenes y recepciones.
+
+Si sale un error de conexión, comprueba que MariaDB está encendida, que el nombre y puerto coinciden y que database.local.php se guardó con extensión .php. Comprueba que la cuenta SQL coincide con la del archivo de permisos. Si falla la importación, revisa el primer error y usa una base nueva para reintentar. Si una URL privada como /config/database.local.php no queda bloqueada, verifica mod_rewrite y AllowOverride para la carpeta del proyecto.
+
+Requisitos probados en la entrega: Apache 2.4.65, PHP 8.3.36 y MariaDB 10.11.16. PHP necesita mysqli con mysqlnd, mbstring, sesiones y JSON. El navegador necesita IndexedDB y UUID seguros en localhost o HTTPS. Para usar la aplicación no hacen falta Node.js, Playwright ni GitHub.

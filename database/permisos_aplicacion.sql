@@ -1,0 +1,23 @@
+-- Importar con el operador administrativo después de crear la cuenta local y cargar el esquema.
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`compra` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`empleado` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`intento_login` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`inventario` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`polish_intencion` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`producto` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`producto_proveedor` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`proveedor` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON `proyecto_almacen`.`usuario` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `proyecto_almacen`.`detalle_compra` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON `proyecto_almacen`.`detalle_recepcion` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON `proyecto_almacen`.`lote_inventario` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON `proyecto_almacen`.`movimiento_inventario` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON `proyecto_almacen`.`polish_expediente_recepcion` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON `proyecto_almacen`.`polish_cierre_recepcion` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON `proyecto_almacen`.`recepcion_compra` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT INSERT ON `proyecto_almacen`.`entrada_manual` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT INSERT ON `proyecto_almacen`.`polish_revision_recepcion` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT ON `proyecto_almacen`.`control_recepcion_compra` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT ON `proyecto_almacen`.`vista_historial_movimientos` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT ON `proyecto_almacen`.`vista_stock_lotes` TO 'utorepuestos_app'@'127.0.0.1';
+GRANT SELECT ON `proyecto_almacen`.`vista_stock_producto` TO 'utorepuestos_app'@'127.0.0.1';

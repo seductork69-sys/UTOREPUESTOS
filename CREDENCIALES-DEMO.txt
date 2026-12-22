@@ -1,0 +1,7 @@
+Credenciales exclusivas de demostración académica local. No reutilizar en producción.
+
+Administrador: demo-admin@utorepuestos.invalid
+Contraseña: vJZIG0r7n-C0rTi7uTvzxJmS!Aa9
+
+Almacenista: demo-almacen@utorepuestos.invalid
+Contraseña: 3Y-7LbcU5bXoaLDSGQlJF9kh!Aa9
