@@ -1,0 +1,135 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #edf1f5;
+    color: #172b42;
+}
+
+.contenedor-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.tarjeta-login {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.encabezado-login {
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+.logo {
+    display: block;
+    width: min(160px, 100%);
+    height: auto;
+    margin: 0 auto 14px;
+    padding: 6px 9px;
+    background: #112236;
+    border-radius: 12px;
+}
+
+h1 {
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.encabezado-login p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.campo input:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+#boton-login {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #172b42;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#boton-login:hover {
+    background: #243e59;
+}
+
+#boton-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensaje {
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mensaje.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.mensaje.exito {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #64748b;
+}

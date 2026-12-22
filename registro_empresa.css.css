@@ -1,0 +1,293 @@
+/* ===== Registro de Empresa y Gestión de Usuarios ===== */
+.registro { max-width: 1100px; }
+
+.form-registro { display: flex; flex-direction: column; gap: 18px; }
+
+/* ---- Secciones ---- */
+.seccion-form {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  padding: 20px 22px 22px;
+}
+.seccion-form.oculto-seccion { display: none; }
+
+.seccion-form h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #eef0f3;
+}
+.seccion-form h2 .num-paso {
+  display: inline-grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: .9rem;
+  flex: none;
+}
+.seccion-form h2 .opcional {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 400;
+  font-size: .75rem;
+  color: #8a97a8;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+.ayuda-seccion {
+  font-size: .85rem;
+  color: #666;
+  margin: -6px 0 14px;
+  line-height: 1.5;
+}
+
+/* ---- Campos ---- */
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 18px;
+}
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo.col-2 { grid-column: span 2; }
+.campo > label {
+  font: 700 .78rem "Open Sans", sans-serif;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.campo label .req { color: #b3202f; }
+
+.campo input,
+.campo select,
+.campo textarea {
+  font: 400 .9rem "Open Sans", sans-serif;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f9fafb;
+  color: var(--text);
+  transition: border-color .2s, background .2s, box-shadow .2s;
+  width: 100%;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(242, 106, 33, .12);
+}
+.campo textarea { resize: vertical; min-height: 90px; }
+
+/* ---- Tipo de empresa ---- */
+.tipos-empresa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.tipo-opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .2s;
+  background: #fff;
+}
+.tipo-opcion:hover { border-color: #9aa7b8; }
+.tipo-opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.tipo-opcion i { font-size: 1.8rem; color: #8a97a8; transition: color .2s; flex: none; }
+.tipo-opcion .tipo-contenido strong {
+  display: block;
+  font: 800 .95rem "Montserrat", sans-serif;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.tipo-opcion .tipo-contenido small { font-size: .78rem; color: #666; line-height: 1.35; }
+.tipo-opcion:has(input:checked) { border-color: var(--green); background: #eaf5ee; }
+.tipo-opcion:has(input:checked) i { color: var(--green); }
+
+/* ---- Mapa ---- */
+#mapa {
+  height: 320px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #eef1f4;
+  overflow: hidden;
+  z-index: 0;
+}
+.mapa-ayuda {
+  font-size: .78rem;
+  color: #666;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mapa-ayuda i { color: var(--orange); }
+
+/* ---- Teléfonos dinámicos ---- */
+.lista-telefonos { display: flex; flex-direction: column; gap: 10px; }
+.telefono-fila { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.telefono-fila input[type="tel"] { flex: 1 1 180px; min-width: 0; }
+.telefono-fila select { flex: 0 0 130px; }
+
+.btn-quitar {
+  flex: none;
+  width: 42px; height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--red);
+  background: #fff;
+  color: var(--red);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all .2s;
+}
+.btn-quitar:hover { background: var(--red); color: #fff; }
+
+.btn-add-fila {
+  align-self: flex-start;
+  margin-top: 10px;
+  background: transparent;
+  border: 1.5px dashed #a0aab8;
+  color: #4b5666;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 700 .82rem "Open Sans", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all .2s;
+}
+.btn-add-fila:hover { border-color: var(--green); color: var(--green); background: #f2faf5; }
+
+/* ---- Contraseña con toggle ---- */
+.campo-password { position: relative; display: flex; }
+.campo-password input { padding-right: 44px; }
+.toggle-pass {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px; height: 32px;
+  border: 0;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.toggle-pass:hover { background: #f0f2f5; color: var(--navy); }
+
+/* ---- Empleados ---- */
+.lista-empleados { display: flex; flex-direction: column; gap: 14px; }
+.empleado-card {
+  background: #f9fafb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.empleado-card .card-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #d5dbe3;
+}
+.empleado-card .card-cabecera strong {
+  font: 800 .9rem "Montserrat", sans-serif;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.empleado-card .card-cabecera strong i { color: var(--azul); }
+.btn-quitar-empleado {
+  background: transparent;
+  border: 0;
+  color: var(--red);
+  cursor: pointer;
+  font: 700 .8rem "Open Sans", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.btn-quitar-empleado:hover { background: #ffe0e3; }
+
+/* ---- Términos ---- */
+.terminos {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: .88rem;
+  color: #333;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.terminos input {
+  width: 18px; height: 18px;
+  margin-top: 2px;
+  accent-color: var(--green);
+  flex: none;
+}
+.terminos a { color: var(--orange); font-weight: 700; }
+.terminos a:hover { text-decoration: underline; }
+
+/* ---- Acciones ---- */
+.acciones-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 4px 2px;
+}
+.btn-grande { padding: 14px 28px; font-size: .95rem; border-radius: 10px; }
+.btn-cancelar { background: #8a97a8; }
+
+/* ---- Badges de rol ---- */
+.badge-rol {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 700 .72rem "Open Sans", sans-serif;
+  border: 1px solid;
+}
+.badge-rol.rol-admin { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+.badge-rol.rol-cajero { background: #dcf3e4; color: #17663a; border-color: #a9d6b4; }
+.badge-rol.rol-mecanico { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.badge-rol.rol-bodega { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.badge-rol.rol-empleado { background: #e8ecf1; color: #4b5666; border-color: #c3ccd8; }
+
+/* ---- Responsive ---- */
+@media (max-width: 700px) {
+  .campos { grid-template-columns: 1fr; }
+  .campo.col-2 { grid-column: span 1; }
+  .tipos-empresa { grid-template-columns: 1fr; }
+  .acciones-form { justify-content: stretch; }
+  .acciones-form > * { flex: 1 1 100%; justify-content: center; }
+  #mapa { height: 260px; }
+}

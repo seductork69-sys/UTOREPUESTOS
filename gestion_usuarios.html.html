@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utorepuestos | Gestión de Usuarios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="inicio_tienda.css">
+  <link rel="stylesheet" href="inventario.css">
+  <link rel="stylesheet" href="registro_empresa.css">
+</head>
+<body>
+<div class="sitio">
+
+  <header class="encabezado">
+    <a href="inicio_tienda.html" class="logo" aria-label="Utorepuestos, inicio">
+      <img src="logo.png" alt="Utorepuestos">
+    </a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="inicio_tienda.html">Inicio</a></li>
+        <li><a href="inventario.php">Inventario</a></li>
+        <li><a href="ventas.html">Ventas</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="proveedores.php">Proveedores</a></li>
+        <li><a href="compras.html">Compras</a></li>
+        <li><a href="pqrs.html">PQR´S</a></li>
+      </ul>
+    </nav>
+    <a href="perfil.html" class="usuario" aria-label="Mi cuenta"><i class="fa-solid fa-user"></i></a>
+  </header>
+
+  <main class="contenido">
+    <div class="inventario">
+
+      <div class="titulo-pagina">
+        <h1>Gestión de Usuarios</h1>
+        <p>Administra empleados, roles y contraseñas de tu empresa</p>
+      </div>
+
+      <!-- ===== BARRA DE HERRAMIENTAS ===== -->
+      <form class="herramientas" role="search" onsubmit="return false">
+        <label class="campo-buscar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Busca por nombre, usuario o cargo" aria-label="Buscar usuarios" id="buscarUsuario" oninput="filtrarTabla()">
+        </label>
+        <select aria-label="Rol" id="filtroRol" onchange="filtrarTabla()">
+          <option value="">Todos los roles</option>
+          <option>Administrador</option>
+          <option>Cajero</option>
+          <option>Mecánico</option>
+          <option>Bodeguero</option>
+          <option>Empleado</option>
+        </select>
+        <select aria-label="Estado" id="filtroEstado" onchange="filtrarTabla()">
+          <option value="">Todos los estados</option>
+          <option>Activo</option>
+          <option>Inactivo</option>
+        </select>
+        <button type="button" class="btn btn-agregar" onclick="abrirFormulario()">
+          <i class="fa-solid fa-plus"></i> Nuevo usuario
+        </button>
+        <button type="button" class="btn btn-exportar">
+          <i class="fa-solid fa-download"></i> Exportar
+        </button>
+      </form>
+
+      <!-- ===== RESUMEN ===== -->
+      <section class="resumen" aria-label="Resumen de usuarios">
+        <article class="tarjeta t-total">
+          <div class="icono"><i class="fa-solid fa-users"></i></div>
+          <span>Total usuarios</span>
+          <strong id="statTotal">5</strong>
+        </article>
+        <article class="tarjeta t-stock">
+          <div class="icono"><i class="fa-solid fa-user-check"></i></div>
+          <span>Activos</span>
+          <strong id="statActivos">4</strong>
+        </article>
+        <article class="tarjeta t-poco">
+          <div class="icono"><i class="fa-solid fa-user-shield"></i></div>
+          <span>Administradores</span>
+          <strong id="statAdmins">1</strong>
+        </article>
+        <article class="tarjeta t-inactivo">
+          <div class="icono"><i class="fa-solid fa-user-xmark"></i></div>
+          <span>Inactivos</span>
+          <strong id="statInactivos">1</strong>
+        </article>
+      </section>
+
+      <!-- ===== FORMULARIO (oculto por defecto) ===== -->
+      <section class="seccion-form oculto-seccion" id="formUsuario">
+        <h2><span class="num-paso"><i class="fa-solid fa-user-plus"></i></span> <span id="tituloForm">Nuevo usuario</span></h2>
+
+        <form id="formEmpleado" onsubmit="guardarEmpleado(event)">
+          <div class="campos">
+            <div class="campo">
+              <label>Nombre completo <span class="req">*</span></label>
+              <input type="text" id="empNombre" required>
+            </div>
+            <div class="campo">
+              <label>Documento</label>
+              <input type="text" id="empDocumento">
+            </div>
+            <div class="campo">
+              <label>Cargo <span class="req">*</span></label>
+              <input type="text" id="empCargo" placeholder="Ej. Mecánico, Cajero..." required>
+            </div>
+            <div class="campo">
+              <label>Teléfono <span class="req">*</span></label>
+              <input type="tel" id="empTelefono" required>
+            </div>
+            <div class="campo col-2">
+              <label>Dirección</label>
+              <input type="text" id="empDireccion">
+            </div>
+            <div class="campo">
+              <label>Usuario <span class="req">*</span></label>
+              <input type="text" id="empUsuario" required>
+            </div>
+            <div class="campo">
+              <label>Rol</label>
+              <select id="empRol">
+                <option>Empleado</option>
+                <option>Cajero</option>
+                <option>Mecánico</option>
+                <option>Bodeguero</option>
+                <option>Administrador</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label>Contraseña <span class="req">*</span></label>
+              <div class="campo-password">
+                <input type="password" id="empPassword" minlength="8" placeholder="Mínimo 8 caracteres" required>
+                <button type="button" class="toggle-pass" aria-label="Mostrar contraseña" onclick="togglePassword('empPassword', this)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="campo">
+              <label>Confirmar contraseña <span class="req">*</span></label>
+              <div class="campo-password">
+                <input type="password" id="empPassword2" minlength="8" required>
+                <button type="button" class="toggle-pass" aria-label="Mostrar contraseña" onclick="togglePassword('empPassword2', this)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="acciones-form" style="margin-top:16px">
+            <button type="button" class="btn btn-cancelar" onclick="cerrarFormulario()">
+              <i class="fa-solid fa-xmark"></i> Cancelar
+            </button>
+            <button type="submit" class="btn btn-agregar">
+              <i class="fa-solid fa-check"></i> Guardar usuario
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== TABLA DE USUARIOS ===== -->
+      <section class="panel-tabla">
+        <div class="envoltorio">
+          <table class="tabla-inv" id="tablaUsuarios">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Cargo</th>
+                <th>Rol</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-rol="Administrador" data-estado="Activo">
+                <td>admin.laura</td>
+                <td class="izq">Laura Martínez</td>
+                <td class="izq">Gerente</td>
+                <td><span class="badge-rol rol-admin"><i class="fa-solid fa-user-shield"></i> Administrador</span></td>
+                <td>300 456 7890</td>
+                <td class="izq">Calle 45 # 23-10</td>
+                <td><span class="estado activo">Activo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar" onclick="editarFila(this)"><i class="fa-solid fa-pen"></i> Editar</button>
+                  <button class="btn-mini btn-eliminar" onclick="cambiarPassword(this)">Contraseña</button>
+                </span></td>
+              </tr>
+              <tr data-rol="Cajero" data-estado="Activo">
+                <td>juan.perez</td>
+                <td class="izq">Juan Pérez</td>
+                <td class="izq">Cajero</td>
+                <td><span class="badge-rol rol-cajero"><i class="fa-solid fa-cash-register"></i> Cajero</span></td>
+                <td>310 223 9988</td>
+                <td class="izq">Carrera 12 # 34-56</td>
+                <td><span class="estado activo">Activo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar" onclick="editarFila(this)"><i class="fa-solid fa-pen"></i> Editar</button>
+                  <button class="btn-mini btn-eliminar" onclick="cambiarPassword(this)">Contraseña</button>
+                </span></td>
+              </tr>
+              <tr data-rol="Mecánico" data-estado="Activo">
+                <td>carlos.ruiz</td>
+                <td class="izq">Carlos Ruiz</td>
+                <td class="izq">Mecánico</td>
+                <td><span class="badge-rol rol-mecanico"><i class="fa-solid fa-wrench"></i> Mecánico</span></td>
+                <td>321 555 1122</td>
+                <td class="izq">Av. 68 # 22-10</td>
+                <td><span class="estado activo">Activo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar" onclick="editarFila(this)"><i class="fa-solid fa-pen"></i> Editar</button>
+                  <button class="btn-mini btn-eliminar" onclick="cambiarPassword(this)">Contraseña</button>
+                </span></td>
+              </tr>
+              <tr data-rol="Bodeguero" data-estado="Activo">
+                <td>sofia.gomez</td>
+                <td class="izq">Sofía Gómez</td>
+                <td class="izq">Bodeguera</td>
+                <td><span class="badge-rol rol-bodega"><i class="fa-solid fa-boxes-stacked"></i> Bodeguero</span></td>
+                <td>300 667 2299</td>
+                <td class="izq">Calle 80 # 45-12</td>
+                <td><span class="estado activo">Activo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar" onclick="editarFila(this)"><i class="fa-solid fa-pen"></i> Editar</button>
+                  <button class="btn-mini btn-eliminar" onclick="cambiarPassword(this)">Contraseña</button>
+                </span></td>
+              </tr>
+              <tr data-rol="Empleado" data-estado="Inactivo">
+                <td>miguel.f</td>
+                <td class="izq">Miguel Fernández</td>
+                <td class="izq">Auxiliar</td>
+                <td><span class="badge-rol rol-empleado"><i class="fa-solid fa-user"></i> Empleado</span></td>
+                <td>315 778 4433</td>
+                <td class="izq">Carrera 7 # 12-34</td>
+                <td><span class="estado cerrado">Inactivo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar" onclick="editarFila(this)"><i class="fa-solid fa-pen"></i> Editar</button>
+                  <button class="btn-mini btn-eliminar" onclick="cambiarPassword(this)">Contraseña</button>
+                </span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="paginacion" aria-label="Paginación">
+          <span>Mostrando 1-5 de 5 usuarios</span>
+          <ul>
+            <li><a href="#" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i></a></li>
+            <li><a href="#" class="actual" aria-current="page">1</a></li>
+            <li><a href="#" aria-label="Siguiente"><i class="fa-solid fa-arrow-right"></i></a></li>
+          </ul>
+        </nav>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="marca">@uto<span>repuestos</span></div>
+    <div class="info">
+      <p>© 2026 &nbsp;@utorepuestos. Todos los derechos reservados.</p>
+      <nav aria-label="Información legal y contacto">
+        <a href="terminos.html">Términos</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="redes">
+      <a href="https://facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://tiktok.com/" aria-label="TikTok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://wa.me/57XXXXXXXXXX" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const modal = document.getElementById('formUsuario');
+const tituloForm = document.getElementById('tituloForm');
+let filaEditando = null;
+
+function abrirFormulario(editar = false) {
+  modal.classList.remove('oculto-seccion');
+  tituloForm.textContent = editar ? 'Editar usuario' : 'Nuevo usuario';
+  modal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function cerrarFormulario() {
+  modal.classList.add('oculto-seccion');
+  document.getElementById('formEmpleado').reset();
+  filaEditando = null;
+}
+
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  const isPass = input.type === 'password';
+  input.type = isPass ? 'text' : 'password';
+  const icon = btn.querySelector('i');
+  icon.classList.toggle('fa-eye', !isPass);
+  icon.classList.toggle('fa-eye-slash', isPass);
+}
+
+/* ---- Guardar (crear o editar) ---- */
+function guardarEmpleado(e) {
+  e.preventDefault();
+  const pass = document.getElementById('empPassword').value;
+  const pass2 = document.getElementById('empPassword2').value;
+  if (pass !== pass2) {
+    alert('Las contraseñas no coinciden.');
+    return;
+  }
+  if (pass.length < 8) {
+    alert('La contraseña debe tener al menos 8 caracteres.');
+    return;
+  }
+
+  const nombre = document.getElementById('empNombre').value.trim();
+  const usuario = document.getElementById('empUsuario').value.trim();
+  const cargo = document.getElementById('empCargo').value.trim();
+  const telefono = document.getElementById('empTelefono').value.trim();
+  const direccion = document.getElementById('empDireccion').value.trim();
+  const rol = document.getElementById('empRol').value;
+
+  const badges = {
+    'Administrador': '<span class="badge-rol rol-admin"><i class="fa-solid fa-user-shield"></i> Administrador</span>',
+    'Cajero': '<span class="badge-rol rol-cajero"><i class="fa-solid fa-cash-register"></i> Cajero</span>',
+    'Mecánico': '<span class="badge-rol rol-mecanico"><i class="fa-solid fa-wrench"></i> Mecánico</span>',
+    'Bodeguero': '<span class="badge-rol rol-bodega"><i class="fa-solid fa-boxes-stacked"></i> Bodeguero</span>',
+    'Empleado': '<span class="badge-rol rol-empleado"><i class="fa-solid fa-user"></i> Empleado</span>'
+  };
+
+  if (filaEditando) {
+    filaEditando.cells[0].textContent = usuario;
+    filaEditando.cells[1].textContent = nombre;
+    filaEditando.cells[2].textContent = cargo;
+    filaEditando.cells[3].innerHTML = badges[rol];
+    filaEditando.cells[4].textContent = telefono;
+    filaEditando.cells[5].textContent = direccion;
+    filaEditando.dataset.rol = rol;
+    alert('Usuario actualizado correctamente.');
+  } else {
+    const tbody = document.querySelector('#tablaUsuarios tbody');
+    const tr = document.createElement('tr');
+    tr.dataset.rol = rol;
+    tr.dataset.estado = 'Activo';
+    tr.innerHTML = `
+      <td>${usuario}</td>
+      <td class="izq">${nombre}</td>
+      <td class="izq">${cargo}</td>
+      <td>${badges[rol]}</td>
+      <td>${telefono}</td>
+      <td class="izq">${direccion}</td>
+      <td><span class="estado activo">Activo</span></td>
+      <td><span class="acciones">
+        <button class="btn-mini btn-editar" onclick="editarFila(this)"><i class="fa-solid fa-pen"></i> Editar</button>
+        <button class="btn-mini btn-eliminar" onclick="cambiarPassword(this)">Contraseña</button>
+      </span></td>
+    `;
+    tbody.appendChild(tr);
+    alert('Usuario creado correctamente.');
+  }
+  cerrarFormulario();
+  actualizarStats();
+}
+
+/* ---- Editar ---- */
+function editarFila(btn) {
+  filaEditando = btn.closest('tr');
+  const c = filaEditando.cells;
+  document.getElementById('empUsuario').value = c[0].textContent;
+  document.getElementById('empNombre').value = c[1].textContent;
+  document.getElementById('empCargo').value = c[2].textContent;
+  document.getElementById('empTelefono').value = c[4].textContent;
+  document.getElementById('empDireccion').value = c[5].textContent;
+  document.getElementById('empRol').value = filaEditando.dataset.rol;
+  document.getElementById('empPassword').value = '';
+  document.getElementById('empPassword2').value = '';
+  abrirFormulario(true);
+}
+
+/* ---- Cambiar contraseña ---- */
+function cambiarPassword(btn) {
+  const fila = btn.closest('tr');
+  const usuario = fila.cells[0].textContent;
+  const nueva = prompt(`Nueva contraseña para "${usuario}" (mínimo 8 caracteres):`);
+  if (nueva === null) return;
+  if (nueva.length < 8) {
+    alert('La contraseña debe tener al menos 8 caracteres.');
+    return;
+  }
+  alert(`Contraseña de "${usuario}" actualizada correctamente.\n(En producción aquí se llamaría al backend)`);
+}
+
+/* ---- Filtros ---- */
+function filtrarTabla() {
+  const q = document.getElementById('buscarUsuario').value.toLowerCase();
+  const rol = document.getElementById('filtroRol').value;
+  const estado = document.getElementById('filtroEstado').value;
+  document.querySelectorAll('#tablaUsuarios tbody tr').forEach(tr => {
+    const texto = tr.textContent.toLowerCase();
+    const coincideTexto = !q || texto.includes(q);
+    const coincideRol = !rol || tr.dataset.rol === rol;
+    const coincideEstado = !estado || tr.dataset.estado === estado;
+    tr.style.display = (coincideTexto && coincideRol && coincideEstado) ? '' : 'none';
+  });
+}
+
+/* ---- Resumen ---- */
+function actualizarStats() {
+  const filas = document.querySelectorAll('#tablaUsuarios tbody tr');
+  let total = filas.length, activos = 0, admins = 0, inactivos = 0;
+  filas.forEach(tr => {
+    if (tr.dataset.estado === 'Activo') activos++;
+    else inactivos++;
+    if (tr.dataset.rol === 'Administrador') admins++;
+  });
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statActivos').textContent = activos;
+  document.getElementById('statAdmins').textContent = admins;
+  document.getElementById('statInactivos').textContent = inactivos;
+}
+actualizarStats();
+</script>
+</body>
+</html>

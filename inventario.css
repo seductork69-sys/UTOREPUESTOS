@@ -1,0 +1,1932 @@
+/* ===== Inventario  ===== */
+:root {
+  --amarillo: #f8c93a;
+  --amarillo-suave: #fdeaa6;
+  --verde-oscuro: #1f7a45;
+}
+
+.inventario { max-width: 1100px; margin: 0 auto; }
+
+/* ---- Título ---- */
+.titulo-pagina { text-align: center; margin-bottom: 22px; }
+.titulo-pagina h1 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 2.6rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--navy);
+  line-height: 1.1;
+}
+.titulo-pagina p { color: #555; font-size: 1rem; margin-top: 4px; }
+
+/* ---- Barra de herramientas ---- */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  margin-bottom: 18px;
+}
+.herramientas .campo-buscar {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f3f4f6;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.herramientas-inventario > :is(.campo-buscar, select),
+.herramientas-inventario .campo-buscar input {
+  min-width: 0;
+}
+
+.resumen-listado {
+  margin: 14px 4px 0;
+  font-size: .85rem;
+  color: #555;
+}
+.campo-buscar i { color: #777; font-size: .85rem; }
+.campo-buscar input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  font: 400 .85rem "Open Sans", sans-serif;
+}
+.campo-buscar input:focus-visible { outline: none; }
+.campo-buscar:focus-within { border-color: var(--orange); }
+
+.herramientas select {
+  appearance: none;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23333'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 28px 10px 12px;
+  font: 700 .82rem "Open Sans", sans-serif;
+  color: var(--text);
+  cursor: pointer;
+}
+.herramientas select:hover { border-color: #aaa; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font: 700 .85rem "Open Sans", sans-serif;
+  color: var(--white);
+  cursor: pointer;
+  transition: filter .2s;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn-agregar { background: var(--green); }
+.btn-exportar { background: var(--orange); }
+.btn-importar { background: #2fa3d6; }
+
+/* ---- Tarjetas de resumen ---- */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.tarjeta {
+  position: relative;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  text-align: center;
+  padding: 14px 10px 10px;
+  overflow: hidden;
+}
+.tarjeta span { font-size: .9rem; color: #333; }
+.tarjeta strong {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+.tarjeta .icono {
+  position: absolute;
+  top: 0; left: 0;
+  width: 42px; height: 34px;
+  display: grid; place-items: center;
+  color: var(--white);
+  border-radius: 0 0 26px 0;
+  font-size: .95rem;
+}
+.t-total .icono { background: var(--green); }
+.t-total strong { color: var(--navy); }
+.t-stock .icono { background: var(--green); }
+.t-stock strong { color: var(--navy); }
+.t-poco .icono { background: var(--amarillo); }
+.t-poco strong { color: var(--amarillo); }
+.t-agotado .icono { background: var(--red); }
+.t-agotado strong { color: var(--red); }
+
+/* ---- Tabla ---- */
+.panel-tabla {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  padding: 12px;
+}
+.envoltorio { overflow-x: auto; border-radius: 6px; }
+.tabla-inv {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: .8rem;
+}
+.tabla-inv th {
+  background: var(--green);
+  color: var(--white);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: .72rem;
+  text-transform: uppercase;
+  padding: 10px 8px;
+  border-right: 1px solid rgba(255, 255, 255, .35);
+}
+.tabla-inv th:last-child { border-right: 0; }
+.tabla-inv td {
+  padding: 9px 8px;
+  text-align: center;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+}
+.tabla-inv tbody tr:nth-child(even) { background: #f6f6f6; }
+.tabla-inv tbody tr:hover { background: #eaf5ee; }
+.tabla-inv td.izq { text-align: left; }
+
+/* Etiquetas de stock y estado */
+.celda-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.num {
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--white);
+  font-weight: 800;
+}
+.ok .num { background: var(--green); }
+.ok .txt { color: var(--green); }
+.poco .num { background: var(--amarillo); color: #4a3a00; }
+.poco .txt { background: var(--amarillo); color: #4a3a00; padding: 2px 8px; border-radius: 5px; }
+.agotado .num { background: var(--red); }
+.agotado .txt { background: var(--red-soft); color: #b3202f; padding: 2px 8px; border-radius: 5px; }
+
+/* Estados: fondo suave + texto de color (igual en todas las tablas) */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 96px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-weight: 700;
+}
+.estado::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* Verde: todo bien */
+.estado.disponible, .estado.pagado, .estado.activo {
+  background: #dcf3e4; color: #17663a; border-color: #a9d6b4;
+}
+/* Amarillo: atención / en espera */
+.estado.bajo, .estado.pendiente, .estado.espera {
+  background: #fdeaa6; color: #6b4e00; border-color: #f0c53c;
+}
+/* Rojo: problema */
+.estado.agotado, .estado.cancelado {
+  background: #ffe0e3; color: #b3202f; border-color: #ff9aa4;
+}
+/* Gris: cerrado / inactivo */
+.estado.cerrado {
+  background: #e8ecf1; color: #4b5666; border-color: #c3ccd8;
+}
+
+/* Botones de acciones */
+.acciones { display: inline-flex; gap: 6px; }
+.btn-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--white);
+  border: 1px solid;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font: 700 .72rem "Open Sans", sans-serif;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn-editar { color: var(--green); border-color: var(--green); }
+.btn-editar:hover { background: var(--green); color: var(--white); }
+.btn-eliminar { color: var(--red); border-color: var(--red); }
+.btn-eliminar:hover { background: var(--red); color: var(--white); }
+
+/* ---- Paginación ---- */
+.paginacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 0 4px;
+  font-size: .78rem;
+  color: #555;
+}
+.paginacion ul { display: flex; gap: 6px; list-style: none; }
+.paginacion a {
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  background: var(--white);
+  border: 1px solid #999;
+  border-radius: 6px;
+  font-weight: 700;
+  color: var(--text);
+  transition: background .2s, color .2s;
+}
+.paginacion a:hover { background: #e9e9e9; }
+.paginacion a.actual { border-color: var(--green); color: var(--green); background: #e6f4ec; }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .resumen { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .titulo-pagina h1 { font-size: 2rem; }
+  .herramientas select, .herramientas .btn { flex: 1 1 45%; justify-content: center; }
+  .resumen { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tarjeta strong { font-size: 1.6rem; }
+  .paginacion { justify-content: center; }
+  .herramientas-inventario > .campo-buscar { flex-basis: 100%; }
+  .herramientas-inventario > select { flex: 1 1 calc(50% - 8px); }
+  .herramientas-inventario > .btn { flex: 0 1 auto; }
+}
+/* ===== Personalizar vista ===== */
+.config { position: relative; margin-left: auto; }
+
+.oculto {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+  pointer-events: none;
+}
+
+.btn-config {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--white);
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-config i { transition: transform .3s; }
+.btn-config:hover { background: var(--navy-2); }
+#abrir-config:checked + .btn-config { background: var(--orange); }
+#abrir-config:checked + .btn-config i { transform: rotate(60deg); }
+#abrir-config:focus-visible + .btn-config {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.panel-config {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 250px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  padding: 14px 16px;
+  z-index: 20;
+}
+#abrir-config:checked ~ .panel-config { display: block; }
+
+.panel-config h2 {
+  font: 800 .9rem "Montserrat", sans-serif;
+  margin-bottom: 8px;
+}
+.panel-config label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.panel-config input { accent-color: var(--green); width: 16px; height: 16px; }
+.panel-config fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.panel-config legend {
+  font: 700 .72rem "Montserrat", sans-serif;
+  text-transform: uppercase;
+  color: #555;
+  padding-right: 6px;
+}
+
+/* ---- Efectos de las opciones ---- */
+.tabla-inv td, .tabla-inv th { transition: padding .2s; }
+
+/* Ocultar tarjetas de resumen */
+.inventario:has(#ver-resumen:not(:checked)) .resumen { display: none; }
+
+/* Tabla compacta: más productos a la vista */
+.inventario:has(#tam-compacto:checked) .tabla-inv {
+  font-size: .68rem;
+  min-width: 0;            /* sin ancho mínimo: se ajusta al contenedor, sin barra de desplazamiento */
+  width: 100%;
+}
+
+/* Arreglo cuadro de dialogo para recibir los repuestos */
+#dialogo-producto{
+  width: 400px;
+  max-width: 90%;
+  padding: 25px;
+  margin: auto;
+  border: none;
+  border-radius: 12px;
+}
+
+#formulario-producto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Botones de cambio de estado del producto */
+
+.btn-desactivar-producto,
+.btn-reactivar-producto {
+    padding: 8px 12px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-desactivar-producto {
+    background-color: #dc2626;
+}
+
+.btn-desactivar-producto:hover {
+    background-color: #b91c1c;
+}
+
+.btn-reactivar-producto {
+    background-color: #15803d;
+}
+
+.btn-reactivar-producto:hover {
+    background-color: #166534;
+}
+
+.btn-desactivar-producto:disabled,
+.btn-reactivar-producto:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Etiquetas de estado comercial */
+
+.estado-activo,
+.estado-inactivo,
+.estado-desconocido {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.estado-activo {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.estado-inactivo {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.estado-desconocido {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Boton de edicion de productos */
+
+.btn-editar-producto {
+    padding: 8px 12px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e40af;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-editar-producto:hover {
+    background-color: #1e3a8a;
+}
+
+.btn-editar-producto:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   FORMULARIO DE REGISTRO Y EDICION
+   ===================================== */
+
+#dialogo-producto {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(640px, calc(100% - 32px));
+    max-width: none;
+    max-height: 90vh;
+    padding: 28px;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #142438;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Fondo cuando se abre el formulario */
+
+#dialogo-producto::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+/* Cabecera */
+
+.producto-dialogo-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.producto-dialogo-icono {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background-color: #dcfce7;
+    color: #287c50;
+    font-size: 23px;
+}
+
+#titulo-dialogo {
+    margin: 0 0 5px;
+    font-size: 24px;
+    color: #142438;
+}
+
+.producto-dialogo-cabecera p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Distribucion de los campos */
+
+.producto-formulario-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.producto-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.producto-campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Entradas de datos */
+
+.producto-campo input,
+.producto-campo select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #142438;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.producto-campo input:focus,
+.producto-campo select:focus {
+    outline: none;
+    border-color: #287c50;
+    box-shadow: 0 0 0 3px rgba(40, 124, 80, 0.15);
+}
+
+.producto-campo input::placeholder {
+    color: #94a3b8;
+}
+
+/* Texto de ayuda */
+
+.producto-formulario-ayuda {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Acciones del formulario */
+
+.producto-dialogo-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-guardar-formulario,
+.btn-cancelar-formulario {
+    min-height: 44px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-guardar-formulario {
+    background-color: #287c50;
+    color: #ffffff;
+    border: 1px solid #287c50;
+}
+
+.btn-guardar-formulario:hover {
+    background-color: #1e633f;
+}
+
+.btn-cancelar-formulario {
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-cancelar-formulario:hover {
+    background-color: #f1f5f9;
+}
+
+.btn-guardar-formulario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Adaptacion a pantallas pequenas */
+
+@media (max-width: 600px) {
+
+    #dialogo-producto {
+        padding: 20px;
+    }
+
+    .producto-formulario-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-dialogo-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .producto-dialogo-acciones button {
+        width: 100%;
+    }
+
+    #titulo-dialogo {
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 601px) {
+    #dialogo-producto {
+        padding: 22px;
+        max-height: 92vh;
+    }
+
+    .producto-dialogo-cabecera {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+    }
+
+    .producto-formulario-grid {
+        gap: 12px;
+    }
+
+    .producto-dialogo-acciones {
+        padding-top: 14px;
+        margin-top: 14px;
+    }
+}
+
+/* =====================================
+   SISTEMA DE NOTIFICACIONES
+   ===================================== */
+
+.notificaciones {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(380px, calc(100vw - 40px));
+    pointer-events: none;
+}
+
+#notificaciones-dialogo {
+    position: sticky;
+    bottom: 0;
+    right: auto;
+    top: auto;
+    width: 100%;
+}
+
+.notificacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border-left: 5px solid #287c50;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    pointer-events: auto;
+    animation: aparecer-notificacion 0.25s ease;
+}
+
+.notificacion.exito {
+    border-left-color: #15803d;
+}
+
+.notificacion.error {
+    border-left-color: #dc2626;
+}
+
+.notificacion.advertencia {
+    border-left-color: #d97706;
+}
+
+.notificacion-icono {
+    font-size: 22px;
+}
+
+.notificacion.exito .notificacion-icono {
+    color: #15803d;
+}
+
+.notificacion.error .notificacion-icono {
+    color: #dc2626;
+}
+
+.notificacion.advertencia .notificacion-icono {
+    color: #d97706;
+}
+
+.notificacion-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.notificacion-contenido strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #142438;
+}
+
+.notificacion-contenido p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.notificacion-cerrar {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@keyframes aparecer-notificacion {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notificacion {
+        animation: none;
+    }
+}
+
+/* =====================================
+   CONFIGURACION DE INVENTARIOS
+   ===================================== */
+
+#dialogo-inventario {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(600px, calc(100% - 32px));
+    max-height: 90vh;
+    padding: 24px;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #142438;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+#dialogo-inventario::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+#inventario-producto {
+    background-color: #f1f5f9;
+}
+
+#notificaciones-inventario {
+    position: sticky;
+    bottom: 0;
+    top: auto;
+    right: auto;
+    width: 100%;
+}
+
+.resumen-inventarios {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.btn-configurar-inventario {
+    padding: 8px 12px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    background-color: #334155;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-configurar-inventario:hover {
+    background-color: #1e293b;
+}
+
+.etiqueta-existencias {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.etiqueta-existencias.en-stock {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.etiqueta-existencias.poco-stock {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.etiqueta-existencias.agotado {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.etiqueta-existencias.sin-configurar {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.etiqueta-existencias.inconsistente {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+/* =====================================
+   INV-005G - ENTRADAS DE MERCANCIA
+   ===================================== */
+
+#dialogo-entrada {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(640px, calc(100% - 32px));
+    max-height: 92vh;
+    padding: 24px;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #142438;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+#dialogo-entrada::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+#titulo-entrada {
+    margin: 0 0 5px;
+    font-size: 24px;
+    color: #142438;
+}
+
+/* Campos informativos de solo lectura */
+
+#dialogo-entrada input[readonly] {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+/* Campo de motivo */
+
+#entrada-motivo {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #142438;
+    font: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+#entrada-motivo:focus {
+    outline: none;
+    border-color: #287c50;
+    box-shadow: 0 0 0 3px rgba(40, 124, 80, 0.15);
+}
+
+/* Boton de entrada en la tabla */
+
+.btn-registrar-entrada {
+    padding: 8px 12px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0f766e;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-registrar-entrada:hover:not(:disabled) {
+    background-color: #115e59;
+}
+
+.btn-registrar-entrada:disabled,
+#cancelar-entrada:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Resumen de la entrada */
+
+.entrada-resumen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    background-color: #f0fdf4;
+}
+
+.entrada-resumen span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.entrada-resumen strong {
+    display: block;
+    font-size: 19px;
+    color: #166534;
+    overflow-wrap: anywhere;
+}
+
+/* Notificaciones dentro del dialogo */
+
+#notificaciones-entrada {
+    position: sticky;
+    bottom: 0;
+    top: auto;
+    right: auto;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+
+    #dialogo-entrada {
+        padding: 18px;
+    }
+
+    #titulo-entrada {
+        font-size: 20px;
+    }
+
+    .entrada-resumen {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INV-006C - SALIDAS DE MERCANCIA
+   ===================================== */
+
+#dialogo-salida {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(640px, calc(100% - 32px));
+    max-height: 92vh;
+    padding: 24px;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #142438;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+#dialogo-salida::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+#titulo-salida {
+    margin: 0 0 5px;
+    font-size: 24px;
+    color: #142438;
+}
+
+.salida-icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background-color: #ffedd5;
+    color: #c2410c;
+    font-size: 24px;
+}
+
+#dialogo-salida input[readonly] {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+#salida-motivo {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #142438;
+    font: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+#salida-motivo:focus {
+    outline: none;
+    border-color: #c2410c;
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+/* Boton de salida en la tabla */
+
+.btn-registrar-salida {
+    padding: 8px 12px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    background-color: #c2410c;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-registrar-salida:hover:not(:disabled) {
+    background-color: #9a3412;
+}
+
+.btn-registrar-salida:disabled,
+#cancelar-salida:disabled,
+#guardar-salida:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-guardar-salida {
+    background-color: #c2410c;
+}
+
+.btn-guardar-salida:hover:not(:disabled) {
+    background-color: #9a3412;
+}
+
+/* Resumen de la salida */
+
+.salida-resumen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    background-color: #fff7ed;
+}
+
+.salida-resumen span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.salida-resumen strong {
+    display: block;
+    font-size: 19px;
+    color: #9a3412;
+}
+
+#notificaciones-salida {
+    position: sticky;
+    bottom: 0;
+    top: auto;
+    right: auto;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+
+    #dialogo-salida {
+        padding: 18px;
+    }
+
+    #titulo-salida {
+        font-size: 20px;
+    }
+
+    .salida-resumen {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   INV-006C.2 - ACCIONES COMPACTAS
+   ===================================== */
+
+.celda-acciones-compactas {
+    vertical-align: middle;
+}
+
+.acciones-rapidas {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: max-content;
+}
+
+/* Botones principales */
+
+.acciones-rapidas > .btn-registrar-entrada,
+.acciones-rapidas > .btn-registrar-salida {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 34px;
+    margin: 0;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Boton de tres puntos */
+
+.btn-menu-acciones {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-menu-acciones:hover,
+.btn-menu-acciones[aria-expanded="true"] {
+    background-color: #e2e8f0;
+}
+
+/* Menu emergente */
+
+.menu-acciones-producto {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 6px;
+    width: 225px;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #334155;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
+}
+
+/* Opciones del menu */
+
+.menu-acciones-producto .opcion-menu-accion {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 11px 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.menu-acciones-producto .opcion-menu-accion i {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.menu-acciones-producto .opcion-menu-accion:hover {
+    background-color: #f1f5f9;
+}
+
+.menu-acciones-producto .btn-desactivar-producto {
+    color: #dc2626;
+}
+
+.menu-acciones-producto .btn-desactivar-producto:hover {
+    background-color: #fef2f2;
+}
+
+.menu-acciones-producto .btn-reactivar-producto {
+    color: #15803d;
+}
+
+.menu-acciones-producto .btn-reactivar-producto:hover {
+    background-color: #f0fdf4;
+}
+
+.menu-acciones-producto .opcion-menu-accion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Separador de acciones administrativas */
+
+.separador-menu-acciones {
+    height: 1px;
+    margin: 5px 3px;
+    background-color: #e2e8f0;
+}
+
+/* Navegacion con teclado */
+
+.btn-menu-acciones:focus-visible,
+.opcion-menu-accion:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Adaptacion a pantallas pequenas */
+
+@media (max-width: 600px) {
+
+    .acciones-rapidas {
+        gap: 4px;
+    }
+
+    .acciones-rapidas > .btn-registrar-entrada,
+    .acciones-rapidas > .btn-registrar-salida {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .btn-menu-acciones {
+        width: 30px;
+        height: 34px;
+    }
+}
+
+/* ========================================
+   INV-007 - HISTORIAL DE MOVIMIENTOS
+   ======================================== */
+
+#dialogo-historial {
+    width: min(1100px, 94vw);
+    max-height: 88vh;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    overflow: auto;
+    margin: auto;
+    color: #142538;
+    background: #ffffff;
+    box-shadow: 0 20px 60px #00000033;
+}
+
+#dialogo-historial::backdrop {
+    background: rgba(15, 23, 42, 0.60);
+}
+
+.historial-contenedor {
+    padding: 24px;
+}
+
+.historial-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.historial-encabezado > i {
+    font-size: 26px;
+    padding: 16px;
+    background: #e8eef7;
+    color: #334e68;
+    border-radius: 12px;
+}
+
+.historial-encabezado h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+.historial-encabezado p {
+    margin: 0;
+    color: #64748b;
+}
+
+.historial-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.historial-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.historial-tarjeta span {
+    font-size: 14px;
+}
+
+.historial-tarjeta strong {
+    font-size: 30px;
+}
+
+.historial-entradas {
+    background: #ecfdf5;
+    color: #166534;
+}
+
+.historial-salidas {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.historial-stock {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.historial-filtros {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.historial-filtros input,
+.historial-filtros select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.historial-filtros input {
+    flex: 1;
+    min-width: 200px;
+}
+
+#historial-mensaje {
+    color: #64748b;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.historial-tabla-contenedor {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+#dialogo-historial .historial-tabla {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#dialogo-historial .historial-tabla th {
+    background: #334155;
+    color: white;
+    padding: 13px 10px;
+    text-align: left;
+}
+
+#dialogo-historial .historial-tabla td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+#dialogo-historial .historial-tabla tr:hover {
+    background: #f8fafc;
+}
+
+.historial-tipo {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.historial-tipo-entrada {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.historial-tipo-salida {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.historial-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 20px;
+}
+
+#historial-contador {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.historial-boton-cerrar {
+    padding: 12px 24px;
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.historial-boton-cerrar:hover {
+    background: #1e293b;
+}
+
+@media (max-width: 600px) {
+
+    .historial-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .historial-contenedor {
+        padding: 16px;
+    }
+
+    .historial-filtros input,
+    .historial-filtros select {
+        width: 100%;
+    }
+}
+
+.menu-acciones-producto .opcion-menu-accion:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   INV-008 - LOTES Y VALORACION
+========================================= */
+
+#dialogo-lotes {
+    width: min(1200px, 95vw);
+    max-width: 95vw;
+    max-height: 92vh;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1e293b;
+    overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+}
+
+#dialogo-lotes::backdrop {
+    background: rgba(15, 23, 42, 0.65);
+}
+
+/* Distribucion compacta del dialogo de lotes */
+
+#dialogo-lotes .historial-contenedor {
+    padding: 20px 24px;
+}
+
+#dialogo-lotes .historial-encabezado {
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+#dialogo-lotes .historial-encabezado > i {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+}
+
+#dialogo-lotes .historial-encabezado h2 {
+    font-size: 23px;
+    margin: 0 0 4px;
+}
+
+#dialogo-lotes .historial-encabezado p {
+    font-size: 14px;
+    margin: 0;
+}
+
+#dialogo-lotes .historial-resumen {
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+#dialogo-lotes .historial-tarjeta {
+    padding: 12px 16px;
+    gap: 4px;
+    min-height: 0;
+}
+
+#dialogo-lotes .historial-tarjeta span {
+    font-size: 14px;
+}
+
+#dialogo-lotes .historial-tarjeta strong {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+#dialogo-lotes .historial-filtros {
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+#dialogo-lotes .historial-filtros input,
+#dialogo-lotes .historial-filtros select {
+    padding: 10px 12px;
+    min-height: 40px;
+    font-size: 14px;
+}
+
+/* Tarjetas de valoracion monetaria */
+
+.lotes-valoracion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.lotes-tarjeta-valor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+    min-width: 0;
+}
+
+.lotes-tarjeta-valor > span {
+    font-size: 15px;
+    color: #475569;
+}
+
+.lotes-tarjeta-valor strong {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.lotes-tarjeta-valor small {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.lotes-valor-actual {
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+}
+
+.lotes-valor-actual strong {
+    color: #166534;
+}
+
+.lotes-valor-actual > span {
+    color: #166534;
+}
+
+/* Mensajes de estado */
+
+#lotes-mensaje {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Tabla de lotes */
+
+#dialogo-lotes .historial-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+#dialogo-lotes .historial-tabla {
+    width: 100%;
+    min-width: 880px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+#dialogo-lotes .historial-tabla th {
+    padding: 10px 12px;
+    background: #334155;
+    color: #ffffff;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#dialogo-lotes .historial-tabla td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    text-align: left;
+}
+
+#dialogo-lotes .historial-tabla tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#dialogo-lotes .historial-tabla tbody tr:hover {
+    background: #f1f5f9;
+}
+
+/* Alinear cantidades y valores monetarios */
+
+#dialogo-lotes .historial-tabla td:nth-child(3),
+#dialogo-lotes .historial-tabla td:nth-child(4),
+#dialogo-lotes .historial-tabla td:nth-child(5),
+#dialogo-lotes .historial-tabla td:nth-child(6) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Etiquetas de estado de los lotes */
+
+.lotes-estado {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lotes-estado-disponible {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.lotes-estado-agotado {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+/* Contador */
+
+#lotes-contador {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Adaptacion a pantallas pequenas */
+
+@media (max-width: 700px) {
+
+    #dialogo-lotes {
+        width: 96vw;
+        max-width: 96vw;
+        max-height: 94vh;
+        border-radius: 14px;
+    }
+
+    #dialogo-lotes .historial-contenedor {
+        padding: 16px;
+    }
+
+    #dialogo-lotes .historial-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .lotes-valoracion {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #dialogo-lotes .historial-filtros {
+        flex-direction: column;
+    }
+
+    #dialogo-lotes .historial-filtros input,
+    #dialogo-lotes .historial-filtros select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.inventario:has(#tam-compacto:checked) .tabla-inv td { padding: 3px 4px; overflow-wrap: anywhere; }
+.inventario:has(#tam-compacto:checked) .tabla-inv th { padding: 5px 4px; font-size: .62rem; }
+.inventario:has(#tam-compacto:checked) .panel-tabla { padding: 8px; }
+.inventario:has(#tam-compacto:checked) .estado { min-width: 0; padding: 2px 7px; gap: 4px; }
+.inventario:has(#tam-compacto:checked) .estado::before { width: 6px; height: 6px; }
+.inventario:has(#tam-compacto:checked) .celda-stock { gap: 3px; }
+.inventario:has(#tam-compacto:checked) .num { min-width: 0; padding: 1px 5px; }
+.inventario:has(#tam-compacto:checked) .poco .txt,
+.inventario:has(#tam-compacto:checked) .agotado .txt { padding: 1px 5px; }
+.inventario:has(#tam-compacto:checked) .acciones { gap: 3px; }
+.inventario:has(#tam-compacto:checked) .btn-mini { padding: 2px 5px; font-size: .64rem; gap: 3px; }
+.inventario:has(#tam-compacto:checked) .tabla-inv .metodo { gap: 4px; }
+
+/* Tabla grande: menos productos, más legibles */
+.inventario:has(#tam-grande:checked) .tabla-inv { font-size: .95rem; }
+.inventario:has(#tam-grande:checked) .tabla-inv td { padding: 16px 10px; }
+.inventario:has(#tam-grande:checked) .tabla-inv th { padding: 14px 10px; font-size: .8rem; }
+
+
+/* ========================================
+   AUTH-002 - MENU DE USUARIO
+======================================== */
+
+.cuenta-usuario {
+    position: relative;
+}
+
+.cuenta-usuario .usuario {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+#menu-usuario {
+    position: fixed;
+    inset: 90px 24px auto auto;
+    margin: 0;
+    width: 290px;
+    max-width: calc(100vw - 32px);
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #172b42;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.cuenta-informacion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0 12px;
+}
+
+.cuenta-informacion > i {
+    font-size: 34px;
+    color: #64748b;
+}
+
+.cuenta-informacion > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cuenta-informacion strong {
+    display: block;
+    font-size: 14px;
+}
+
+.cuenta-informacion span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+#menu-usuario hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 8px 0;
+}
+
+.cuenta-opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #172b42;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cuenta-opcion:hover {
+    background: #f1f5f9;
+}
+
+.cuenta-opcion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cuenta-salir {
+    color: #b91c1c;
+}
+
+#mensaje-cuenta {
+    color: #b91c1c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* AUTH-004: restricciones visuales por rol */
+
+.btn-agregar[hidden],
+.btn-importar[hidden] {
+    display: none !important;
+}

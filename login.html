@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Utorepuestos</title>
+
+    <link rel="stylesheet" href="login.css?v=2">
+
+    <script src="login.js?v=2" defer></script>
+</head>
+
+<body>
+
+    <main class="contenedor-login">
+
+        <section class="tarjeta-login">
+
+            <header class="encabezado-login">
+
+                <img class="logo" src="logo.png" width="700" height="356" alt="Utorepuestos">
+
+                <h1>Control de inventarios</h1>
+
+                <p>
+                    Sistema de gestión de compras
+                    e inventarios
+                </p>
+
+            </header>
+
+            <h2>Iniciar sesión</h2>
+
+            <form id="formulario-login">
+
+                <div class="campo">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        maxlength="100"
+                        autocomplete="username"
+                        placeholder="usuario@correo.com"
+                        required
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="clave">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="clave"
+                        name="clave"
+                        maxlength="72"
+                        autocomplete="current-password"
+                        placeholder="Introduce tu contraseña"
+                        required
+                    >
+
+                </div>
+
+                <div
+                    id="mensaje-login"
+                    class="mensaje"
+                    role="alert"
+                    hidden
+                ></div>
+
+                <button
+                    type="submit"
+                    id="boton-login"
+                >
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <footer>
+
+                Acceso exclusivo para empleados
+                autorizados.
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

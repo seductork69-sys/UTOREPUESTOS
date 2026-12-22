@@ -1,0 +1,90 @@
+/* ===== Ventas (se carga después de inicio_tienda.css e inventario.css) ===== */
+:root { --azul: #2fa3d6; }
+
+/* ---- Tarjetas de resumen  ---- */
+.resumen.dinero .tarjeta strong { font-size: 1.7rem; }
+.t-ventas-hoy .icono, .t-ventas-mes .icono { background: var(--green); }
+.t-ventas-hoy strong, .t-ventas-mes strong { color: var(--navy); }
+.t-pedidos .icono { background: var(--amarillo); }
+.t-pedidos strong { color: var(--amarillo); }
+.t-ticket .icono { background: var(--azul); }
+.t-ticket strong { color: var(--azul); }
+
+/* ---- Gráficas ---- */
+.graficas-ventas {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.panel-graf {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  padding: 14px 16px;
+}
+.panel-graf h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+.panel-graf svg { width: 100%; height: auto; display: block; }
+
+.panel-graf { display: flex; flex-direction: column; }
+.pago {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 4px 0 6px;
+}
+.torta {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) 0 45%, var(--orange) 45% 80%, var(--azul) 80% 100%);
+  -webkit-mask: radial-gradient(circle, transparent 42%, #000 43%);
+          mask: radial-gradient(circle, transparent 42%, #000 43%);
+}
+.pago ul {
+  list-style: none;
+  width: 100%;
+  max-width: 210px;
+  display: grid;
+  gap: 8px;
+  font-size: .85rem;
+}
+.pago li {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: #333;
+}
+.pago li b { margin-left: auto; font-weight: 800; color: var(--navy); }
+.pago li::before {
+  content: "";
+  flex: none;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: var(--c);
+}
+
+/* ---- Tabla de ventas ---- */
+.tabla-inv .metodo { display: inline-flex; align-items: center; gap: 6px; }
+.tabla-inv .metodo i { color: var(--green); }
+.tabla-inv .total { font-weight: 800; }
+
+
+/* ---- Opciones de la vista  ---- */
+.inventario:has(#ver-graficos:not(:checked)) .graficas-ventas { display: none; }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .graficas-ventas { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .resumen.dinero .tarjeta strong { font-size: 1.3rem; }
+}

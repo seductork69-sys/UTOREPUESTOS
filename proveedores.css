@@ -1,0 +1,583 @@
+/* ===== PROVEEDORES ===== */
+
+:root {
+    --azul: #2fa3d6;
+    --gris: #8a97a8;
+}
+
+/* Resumen de proveedores */
+
+.inventario .resumen {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Tarjeta de proveedores inactivos */
+
+.t-inactivo .icono {
+    background: var(--gris);
+}
+
+.t-inactivo strong {
+    color: var(--gris);
+}
+
+/* Tabla */
+
+.tabla-proveedores {
+    width: 100%;
+    min-width: 780px;
+}
+
+.tabla-proveedores td.correo {
+    text-align: left;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.tabla-proveedores td.izq {
+    text-align: left;
+}
+
+/* Mensajes */
+
+#mensaje-proveedores {
+    margin: 12px 0;
+    color: #23734b;
+    font-weight: 600;
+}
+
+#mensaje-proveedores:empty {
+    display: none;
+}
+
+#mensaje-proveedores.error {
+    color: #b42318;
+}
+
+/* Adaptacion a pantallas pequenas */
+
+@media (max-width: 768px) {
+
+    .inventario .resumen {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ===== AJUSTES DE DISTRIBUCION ===== */
+
+.inventario section.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+}
+
+.inventario .resumen > .tarjeta {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.tabla-inv.tabla-proveedores {
+    width: 100%;
+    min-width: 780px;
+    table-layout: auto;
+}
+
+.panel-tabla .envoltorio {
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+
+    .inventario section.resumen {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ===== FORMULARIO DE PROVEEDORES ===== */
+
+#dialogo-proveedor {
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    margin: auto;
+    padding: 28px;
+    border: none;
+    border-radius: 16px;
+    background: #fff;
+    color: #112236;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .25);
+}
+
+#dialogo-proveedor::backdrop {
+    background: rgba(17, 34, 54, .65);
+}
+
+#formulario-proveedor {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#formulario-proveedor h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #112236;
+}
+
+.descripcion-formulario {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+#formulario-proveedor label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#formulario-proveedor input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font: inherit;
+}
+
+#formulario-proveedor input:focus {
+    outline: 2px solid #278452;
+    outline-offset: 1px;
+}
+
+.campos-obligatorios {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.cancelar-proveedor {
+    background: #e2e8f0;
+    color: #112236;
+}
+
+#error-formulario-proveedor {
+    margin: 0;
+    color: #b42318;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#error-formulario-proveedor:empty {
+    display: none;
+}
+
+#formulario-proveedor button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.tabla-proveedores .acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* ===== BOTONES DE CAMBIO DE ESTADO ===== */
+
+.tabla-proveedores .btn-desactivar {
+    background: #fff;
+    color: #b42318;
+    border: 1px solid #b42318;
+}
+
+.tabla-proveedores .btn-desactivar:hover {
+    background: #b42318;
+    color: #fff;
+}
+
+.tabla-proveedores .btn-reactivar {
+    background: #278452;
+    color: #fff;
+    border: 1px solid #278452;
+}
+
+.tabla-proveedores .btn-reactivar:hover {
+    background: #1c633d;
+    border-color: #1c633d;
+}
+
+.tabla-proveedores button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#nuevo-proveedor:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* ===== CIERRE DE SESION ===== */
+
+.btn-cerrar-sesion {
+    background: #112236;
+    color: #fff;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #243b53;
+}
+
+.btn-cerrar-sesion:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* ===== PERSONALIZACION DE LA VISTA ===== */
+
+.inventario .resumen.resumen-oculto {
+    display: none;
+}
+
+.tabla-proveedores.tabla-compacta th,
+.tabla-proveedores.tabla-compacta td {
+    padding: 6px 8px;
+    font-size: 13px;
+}
+
+.tabla-proveedores.tabla-grande th,
+.tabla-proveedores.tabla-grande td {
+    padding: 18px 14px;
+    font-size: 17px;
+}
+
+/* ========================================
+   PROV-004 - PRODUCTOS ASOCIADOS
+   ======================================== */
+
+.tabla-proveedores .btn-productos {
+    background: #112236;
+    color: #fff;
+    border: 1px solid #112236;
+}
+
+.tabla-proveedores .btn-productos:hover {
+    background: #243b53;
+    border-color: #243b53;
+}
+
+#dialogo-asociaciones {
+    width: min(1000px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    margin: auto;
+    padding: 28px;
+    border: none;
+    border-radius: 16px;
+    background: #fff;
+    color: #112236;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .25);
+}
+
+#dialogo-asociaciones::backdrop {
+    background: rgba(17, 34, 54, .65);
+}
+
+.cabecera-asociaciones {
+    margin-bottom: 20px;
+}
+
+.cabecera-asociaciones h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+#nombre-proveedor-asociaciones {
+    margin: 0 0 8px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#estado-proveedor-asociaciones {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.envoltorio-asociaciones {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-asociaciones {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-asociaciones th {
+    background: #278452;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+}
+
+.tabla-asociaciones td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-asociaciones tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.tabla-asociaciones td:first-child {
+    text-align: left;
+}
+
+.tabla-asociaciones td[colspan] {
+    text-align: center;
+}
+
+#mensaje-asociaciones {
+    color: #278452;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#mensaje-asociaciones.error {
+    color: #b42318;
+}
+
+#mensaje-asociaciones:empty {
+    display: none;
+}
+
+#contador-asociaciones {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+
+    #dialogo-asociaciones {
+        padding: 18px;
+    }
+
+}
+
+
+/* ========================================
+   PROV-004-E.3 - GESTION DE ASOCIACIONES
+   ======================================== */
+
+#gestion-asociaciones[hidden],
+#formulario-asociacion[hidden] {
+    display: none !important;
+}
+
+.barra-asociaciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.btn-asociacion-guardar {
+    background: #278452;
+    color: #fff;
+    border: 1px solid #278452;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-asociacion-guardar:hover:not(:disabled) {
+    background: #206b43;
+}
+
+#dialogo-asociaciones button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#restriccion-asociaciones {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+#restriccion-asociaciones:empty {
+    display: none;
+}
+
+#formulario-asociacion {
+    padding: 20px;
+    margin-bottom: 22px;
+    border: 1px solid #dce3e9;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+#titulo-formulario-asociacion {
+    margin: 0 0 18px;
+    font-size: 19px;
+    color: #112236;
+}
+
+.campos-asociacion {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+}
+
+.campo-asociacion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo-asociacion label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo-asociacion input,
+.campo-asociacion select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    background: #fff;
+    color: #112236;
+}
+
+.campo-asociacion input:focus,
+.campo-asociacion select:focus {
+    outline: 2px solid #278452;
+    outline-offset: 1px;
+}
+
+.campo-asociacion select:disabled {
+    background: #e9edf1;
+}
+
+.ayuda-asociacion {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 14px 0;
+}
+
+#error-formulario-asociacion {
+    color: #b42318;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#error-formulario-asociacion:empty {
+    display: none;
+}
+
+#formulario-asociacion .acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+#cancelar-asociacion {
+    background: #e2e8f0;
+    color: #112236;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .campos-asociacion {
+        grid-template-columns: 1fr;
+    }
+
+    #formulario-asociacion {
+        padding: 14px;
+    }
+
+}
+
+/* ========================================
+   PROV-004-E.4 - ESTADO DE ASOCIACIONES
+   ======================================== */
+
+.tabla-asociaciones .btn-mini {
+    margin: 3px;
+    white-space: nowrap;
+}
+
+.tabla-asociaciones td:last-child {
+    min-width: 130px;
+}
+
+.tabla-asociaciones .btn-editar {
+    color: #278452;
+    background: #fff;
+    border: 1px solid #278452;
+}
+
+.tabla-asociaciones .btn-desactivar {
+    color: #b42318;
+    background: #fff;
+    border: 1px solid #b42318;
+}
+
+.tabla-asociaciones .btn-desactivar:hover:not(:disabled) {
+    color: #fff;
+    background: #b42318;
+}
+
+.tabla-asociaciones .btn-reactivar {
+    color: #fff;
+    background: #278452;
+    border: 1px solid #278452;
+}
+
+.tabla-asociaciones .btn-reactivar:hover:not(:disabled) {
+    background: #206b43;
+}
+
+#mensaje-asociaciones:not(:empty) {
+    margin-bottom: 12px;
+}

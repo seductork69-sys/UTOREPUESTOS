@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# Excluir directorios internos y rutas ocultas del espacio servido.
+RewriteRule (^|/)(\.[^/]+|app|config|database|tests|docs|backup|backups|respaldos|evidencias)(/|$) - [F,L,NC]
+
+# Proteger copias y archivos de trabajo aunque estén fuera de esos directorios.
+RewriteRule \.(sql|ini|conf|log|bak|old|orig|swp|http|ps1|sh|zip|7z|rar|tar|gz|tgz)(\.|$) - [F,L,NC]
+RewriteRule (^|/)(composer\.(json|lock)|package(-lock)?\.json|AGENTS\.md)$ - [F,L,NC]

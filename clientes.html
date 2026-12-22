@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utorepuestos | Clientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="inicio_tienda.css">
+  <link rel="stylesheet" href="inventario.css">
+  <link rel="stylesheet" href="clientes.css">
+</head>
+<body>
+<div class="sitio">
+
+  <!-- ===== ENCABEZADO  ===== -->
+  <header class="encabezado">
+    <a href="inicio_tienda.html" class="logo" aria-label="Utorepuestos, inicio">
+      <img src="logo.png" alt="Utorepuestos">
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="inicio_tienda.html">Inicio</a></li>
+        <li><a href="inventario.php">Inventario</a></li>
+        <li><a href="ventas.html">Ventas</a></li>
+        <li><a href="clientes.html" class="activo">Clientes</a></li>
+        <li><a href="proveedores.php">Proveedores</a></li>
+        <li><a href="compras.html">Compras</a></li>
+        <li><a href="pqrs.html">PQR´S</a></li>
+      </ul>
+    </nav>
+
+    <a href="perfil.html" class="usuario" aria-label="Mi cuenta"><i class="fa-solid fa-user"></i></a>
+  </header>
+
+  <main class="contenido">
+    <div class="inventario">
+
+      <!-- ===== TÍTULO ===== -->
+      <div class="titulo-pagina">
+        <h1>Clientes</h1>
+        <p>Gestiona tus clientes, historial de compras y contacto</p>
+      </div>
+
+      <!-- ===== BARRA DE HERRAMIENTAS ===== -->
+      <form class="herramientas" role="search" onsubmit="return false">
+        <label class="campo-buscar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Busca por nombre, cédula, placa o correo" aria-label="Buscar clientes">
+        </label>
+
+        <select aria-label="Tipo de cliente">
+          <option>Tipo de cliente</option><option>Particular</option><option>Empresa</option><option>Taller</option>
+        </select>
+        <select aria-label="Tienda">
+          <option>Tienda</option><option>Bodega Principal</option><option>Sucursal Norte</option><option>Sucursal Sur</option>
+        </select>
+        <select aria-label="Ciudad">
+          <option>Ciudad</option><option>Bogotá</option><option>Medellín</option><option>Cali</option>
+        </select>
+
+        <button type="button" class="btn btn-agregar"><i class="fa-solid fa-plus"></i> Nuevo cliente</button>
+        <button type="button" class="btn btn-importar"><i class="fa-solid fa-upload"></i> Importar</button>
+        <button type="button" class="btn btn-exportar"><i class="fa-solid fa-download"></i> Exportar</button>
+
+        <!-- Configuración de la vista -->
+        <div class="config">
+          <input type="checkbox" id="abrir-config" class="oculto">
+          <label for="abrir-config" class="btn-config" title="Personalizar vista" aria-label="Personalizar vista">
+            <i class="fa-solid fa-gear"></i>
+          </label>
+
+          <div class="panel-config">
+            <h2>Personalizar vista</h2>
+
+            <label><input type="checkbox" id="ver-resumen" checked> Mostrar tarjetas de resumen</label>
+
+            <fieldset>
+              <legend>Tamaño de la tabla</legend>
+              <label><input type="radio" name="tam" id="tam-compacto"> Compacta</label>
+              <label><input type="radio" name="tam" id="tam-normal" checked> Normal</label>
+              <label><input type="radio" name="tam" id="tam-grande"> Grande</label>
+            </fieldset>
+          </div>
+        </div>
+      </form>
+
+      <!-- ===== TARJETAS DE RESUMEN ===== -->
+      <section class="resumen" aria-label="Resumen de clientes">
+        <article class="tarjeta t-total">
+          <div class="icono"><i class="fa-solid fa-users"></i></div>
+          <span>Total clientes</span>
+          <strong>342</strong>
+        </article>
+        <article class="tarjeta t-stock">
+          <div class="icono"><i class="fa-regular fa-calendar-days"></i></div>
+          <span>Clientes nuevos este mes</span>
+          <strong>28</strong>
+        </article>
+        <article class="tarjeta t-poco">
+          <div class="icono"><i class="fa-regular fa-id-badge"></i></div>
+          <span>Clientes frecuentes</span>
+          <strong>96</strong>
+        </article>
+        <article class="tarjeta t-inactivo">
+          <div class="icono"><i class="fa-solid fa-user-xmark"></i></div>
+          <span>Clientes inactivos</span>
+          <strong>41</strong>
+        </article>
+      </section>
+
+      <!-- ===== TABLA ===== -->
+      <section class="panel-tabla">
+        <div class="envoltorio">
+          <table class="tabla-inv tabla-clientes">
+            <thead>
+              <tr>
+                <th>ID</th><th>Cliente</th><th>Cédula / NIT</th><th>Teléfono</th><th>Correo</th>
+                <th>Vehículo / Placa</th><th>Total</th><th>Última compra</th><th>Estado</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CL-1001</td><td class="izq">Laura Martínez</td><td>52.134.567</td><td>300 456 7890</td>
+                <td class="correo">laura.martinez@email.com</td><td>Chevrolet Spark · KLM 234</td>
+                <td class="total">$1.200.000</td><td class="fecha">12/10/2024</td>
+                <td><span class="estado activo">Activo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Eliminar</button></span></td>
+              </tr>
+              <tr>
+                <td>CL-1002</td><td class="izq">Carlos Rodríguez</td><td>79.856.321</td><td>310 223 9988</td>
+                <td class="correo">carlos.rodriguez@email.com</td><td>Mazda 3 · JKL 890</td>
+                <td class="total">$890.000</td><td class="fecha">11/10/2024</td>
+                <td><span class="estado espera">En espera</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Eliminar</button></span></td>
+              </tr>
+              <tr>
+                <td>CL-1003</td><td class="izq">Andrea López</td><td>1.019.456.732</td><td>321 555 1122</td>
+                <td class="correo">andrea.lopez@email.com</td><td>Renault Duster · ABC 987</td>
+                <td class="total">$3.450.000</td><td class="fecha">09/10/2024</td>
+                <td><span class="estado activo">Activo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Eliminar</button></span></td>
+              </tr>
+              <tr>
+                <td>CL-1004</td><td class="izq">Juan Esteban Díaz</td><td>80.112.445</td><td>318 990 4411</td>
+                <td class="correo">juan.diaz@email.com</td><td>Kia Picanto · XYZ 556</td>
+                <td class="total">$420.000</td><td class="fecha">05/09/2024</td>
+                <td><span class="estado cerrado">Cerrado</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Eliminar</button></span></td>
+              </tr>
+              <tr>
+                <td>CL-1005</td><td class="izq">Sofía Herrera</td><td>53.992.104</td><td>300 667 2299</td>
+                <td class="correo">sofia.herrera@email.com</td><td>Toyota Hilux · QWE 321</td>
+                <td class="total">$180.000</td><td class="fecha">07/10/2024</td>
+                <td><span class="estado espera">En espera</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Eliminar</button></span></td>
+              </tr>
+              <tr>
+                <td>CL-1006</td><td class="izq">Miguel Fernández</td><td>94.331.228</td><td>315 778 4433</td>
+                <td class="correo">miguel.fernandez@email.com</td><td>Ford Fiesta · RTY 654</td>
+                <td class="total">$1.050.000</td><td class="fecha">06/10/2024</td>
+                <td><span class="estado activo">Activo</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Eliminar</button></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="paginacion" aria-label="Paginación">
+          <span>Mostrando 1-6 de 342 clientes</span>
+          <ul>
+            <li><a href="#" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i></a></li>
+            <li><a href="#" class="actual" aria-current="page">1</a></li>
+            <li><a href="#">2</a></li>
+            <li><a href="#">3</a></li>
+            <li><a href="#" aria-label="Siguiente"><i class="fa-solid fa-arrow-right"></i></a></li>
+          </ul>
+        </nav>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie">
+    <div class="marca">@uto<span>repuestos</span></div>
+
+    <div class="info">
+      <p>© 2026 &nbsp;@utorepuestos. Todos los derechos reservados.</p>
+      <nav aria-label="Información legal y contacto">
+        <a href="terminos.html">Términos</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://tiktok.com/" aria-label="TikTok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://wa.me/57XXXXXXXXXX" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

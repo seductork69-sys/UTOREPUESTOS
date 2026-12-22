@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utorepuestos | Ventas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="inicio_tienda.css">
+  <link rel="stylesheet" href="inventario.css">
+  <link rel="stylesheet" href="ventas.css">
+</head>
+<body>
+<div class="sitio">
+
+  <!-- ===== ENCABEZADO  ===== -->
+  <header class="encabezado">
+    <a href="inicio_tienda.html" class="logo" aria-label="Utorepuestos, inicio">
+      <img src="logo.png" alt="Utorepuestos">
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="inicio_tienda.html">Inicio</a></li>
+        <li><a href="inventario.php">Inventario</a></li>
+        <li><a href="ventas.html" class="activo">Ventas</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="proveedores.php">Proveedores</a></li>
+        <li><a href="compras.html">Compras</a></li>
+        <li><a href="pqrs.html">PQR´S</a></li>
+      </ul>
+    </nav>
+
+    <a href="perfil.html" class="usuario" aria-label="Mi cuenta"><i class="fa-solid fa-user"></i></a>
+  </header>
+
+  <main class="contenido">
+    <div class="inventario">
+
+      <!-- ===== TÍTULO ===== -->
+      <div class="titulo-pagina">
+        <h1>Ventas</h1>
+        <p>Historial y control de ventas de la tienda y taller</p>
+      </div>
+
+      <!-- ===== BARRA DE HERRAMIENTAS ===== -->
+      <form class="herramientas" role="search" onsubmit="return false">
+        <label class="campo-buscar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Busca por cliente, factura o producto" aria-label="Buscar ventas">
+        </label>
+
+        <select aria-label="Fecha">
+          <option>Fecha</option><option>Hoy</option><option>Esta semana</option>
+          <option>Este mes</option><option>Este año</option>
+        </select>
+        <select aria-label="Tienda">
+          <option>Tienda</option><option>Bodega Principal</option><option>Sucursal Norte</option><option>Sucursal Sur</option>
+        </select>
+        <select aria-label="Método de pago">
+          <option>Método de pago</option><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option>
+        </select>
+        <select aria-label="Estado">
+          <option>Estado</option><option>Pagado</option><option>Pendiente</option><option>Cancelado</option>
+        </select>
+
+        <button type="button" class="btn btn-agregar"><i class="fa-solid fa-plus"></i> Nueva venta</button>
+        <button type="button" class="btn btn-importar"><i class="fa-solid fa-upload"></i> Importar</button>
+        <button type="button" class="btn btn-exportar"><i class="fa-solid fa-download"></i> Exportar</button>
+
+        <!-- Configuración de la vista -->
+        <div class="config">
+          <input type="checkbox" id="abrir-config" class="oculto">
+          <label for="abrir-config" class="btn-config" title="Personalizar vista" aria-label="Personalizar vista">
+            <i class="fa-solid fa-gear"></i>
+          </label>
+
+          <div class="panel-config">
+            <h2>Personalizar vista</h2>
+
+            <label><input type="checkbox" id="ver-resumen" checked> Mostrar tarjetas de resumen</label>
+            <label><input type="checkbox" id="ver-graficos" checked> Mostrar gráficas</label>
+
+            <fieldset>
+              <legend>Tamaño de la tabla</legend>
+              <label><input type="radio" name="tam" id="tam-compacto"> Compacta</label>
+              <label><input type="radio" name="tam" id="tam-normal" checked> Normal</label>
+              <label><input type="radio" name="tam" id="tam-grande"> Grande</label>
+            </fieldset>
+          </div>
+        </div>
+      </form>
+
+      <!-- ===== TARJETAS DE RESUMEN ===== -->
+      <section class="resumen dinero" aria-label="Resumen de ventas">
+        <article class="tarjeta t-ventas-hoy">
+          <div class="icono"><i class="fa-solid fa-chart-simple"></i></div>
+          <span>Ventas hoy</span>
+          <strong>$1.240.000</strong>
+        </article>
+        <article class="tarjeta t-ventas-mes">
+          <div class="icono"><i class="fa-regular fa-calendar-days"></i></div>
+          <span>Ventas del mes</span>
+          <strong>$18.450.000</strong>
+        </article>
+        <article class="tarjeta t-pedidos">
+          <div class="icono"><i class="fa-solid fa-file-invoice"></i></div>
+          <span>Total pedidos</span>
+          <strong>132</strong>
+        </article>
+        <article class="tarjeta t-ticket">
+          <div class="icono"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <span>Ticket promedio</span>
+          <strong>$139.000</strong>
+        </article>
+      </section>
+
+      <!-- ===== GRÁFICAS ===== -->
+      <section class="graficas-ventas" aria-label="Gráficas de ventas">
+        <figure class="panel-graf">
+          <h2>Ventas por semana</h2>
+          <svg viewBox="0 0 540 200" role="img" aria-label="Barras de ventas por día de la semana con línea de tendencia">
+            <g stroke="#e6e6e6" stroke-width="1">
+              <line x1="30" x2="530" y1="30" y2="30"/><line x1="30" x2="530" y1="70" y2="70"/>
+              <line x1="30" x2="530" y1="110" y2="110"/><line x1="30" x2="530" y1="150" y2="150"/>
+            </g>
+            <g fill="#17a34a">
+              <rect x="50"  y="100" width="38" height="70"/>
+              <rect x="120" y="78"  width="38" height="92"/>
+              <rect x="190" y="52"  width="38" height="118"/>
+              <rect x="260" y="108" width="38" height="62"/>
+              <rect x="330" y="72"  width="38" height="98"/>
+              <rect x="400" y="58"  width="38" height="112"/>
+              <rect x="470" y="90"  width="38" height="80"/>
+            </g>
+            <polyline fill="none" stroke="#f26a21" stroke-width="2.5" stroke-linejoin="round"
+              points="69,140 139,118 209,66 279,90 349,60 419,46 489,62"/>
+            <g font-size="12" font-weight="700" fill="#222" text-anchor="middle">
+              <text x="69" y="190">Lun</text><text x="139" y="190">Mar</text><text x="209" y="190">Mié</text>
+              <text x="279" y="190">Jue</text><text x="349" y="190">Vie</text><text x="419" y="190">Sáb</text>
+              <text x="489" y="190">Dom</text>
+            </g>
+          </svg>
+        </figure>
+
+        <figure class="panel-graf">
+          <h2>Método de pago</h2>
+          <div class="pago">
+            <div class="torta" role="img" aria-label="Efectivo 45%, tarjeta 35%, transferencia 20%"></div>
+            <ul>
+              <li style="--c:#17a34a">Efectivo <b>45%</b></li>
+              <li style="--c:#f26a21">Tarjeta <b>35%</b></li>
+              <li style="--c:#2fa3d6">Transferencia <b>20%</b></li>
+            </ul>
+          </div>
+        </figure>
+      </section>
+
+      <!-- ===== TABLA ===== -->
+      <section class="panel-tabla">
+        <div class="envoltorio">
+          <table class="tabla-inv">
+            <thead>
+              <tr>
+                <th>Factura</th><th>Cliente</th><th>Productos</th><th>Tienda</th><th>Fecha</th>
+                <th>Método de pago</th><th>Total</th><th>Estado</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FV-10234</td><td class="izq">Juan Pérez</td><td class="izq">Filtro de aceite Mann</td>
+                <td>Bodega Principal</td><td>12/10/2024</td>
+                <td><span class="metodo"><i class="fa-solid fa-money-bill-wave"></i> Efectivo</span></td>
+                <td class="total">$28.500</td>
+                <td><span class="estado pagado">Pagado</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Anular</button></span></td>
+              </tr>
+              <tr>
+                <td>FV-10235</td><td class="izq">María González</td><td class="izq">Pastillas de freno Bosch</td>
+                <td>Sucursal Norte</td><td>12/10/2024</td>
+                <td><span class="metodo"><i class="fa-regular fa-credit-card"></i> Tarjeta</span></td>
+                <td class="total">$92.000</td>
+                <td><span class="estado pendiente">Pendiente</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Anular</button></span></td>
+              </tr>
+              <tr>
+                <td>FV-10236</td><td class="izq">Carlos Ramírez</td><td class="izq">Cambio de aceite + filtro</td>
+                <td>Sucursal Sur</td><td>11/10/2024</td>
+                <td><span class="metodo"><i class="fa-solid fa-building-columns"></i> Transferencia</span></td>
+                <td class="total">$75.000</td>
+                <td><span class="estado pagado">Pagado</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Anular</button></span></td>
+              </tr>
+              <tr>
+                <td>FV-10237</td><td class="izq">Ana López</td><td class="izq">Kit de embrague Valeo</td>
+                <td>Bodega Principal</td><td>11/10/2024</td>
+                <td><span class="metodo"><i class="fa-regular fa-credit-card"></i> Tarjeta</span></td>
+                <td class="total">$540.000</td>
+                <td><span class="estado cancelado">Cancelado</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Anular</button></span></td>
+              </tr>
+              <tr>
+                <td>FV-10238</td><td class="izq">Luis Torres</td><td class="izq">Batería 12V 750CCA</td>
+                <td>Sucursal Norte</td><td>10/10/2024</td>
+                <td><span class="metodo"><i class="fa-solid fa-money-bill-wave"></i> Efectivo</span></td>
+                <td class="total">$320.000</td>
+                <td><span class="estado pagado">Pagado</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Anular</button></span></td>
+              </tr>
+              <tr>
+                <td>FV-10239</td><td class="izq">Sofía Díaz</td><td class="izq">Bujías Iridium x4</td>
+                <td>Sucursal Sur</td><td>10/10/2024</td>
+                <td><span class="metodo"><i class="fa-regular fa-credit-card"></i> Tarjeta</span></td>
+                <td class="total">$180.000</td>
+                <td><span class="estado pendiente">Pendiente</span></td>
+                <td><span class="acciones">
+                  <button class="btn-mini btn-editar"><i class="fa-solid fa-eye"></i> Ver</button>
+                  <button class="btn-mini btn-eliminar">Anular</button></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="paginacion" aria-label="Paginación">
+          <span>Mostrando 1-6 de 132 ventas</span>
+          <ul>
+            <li><a href="#" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i></a></li>
+            <li><a href="#" class="actual" aria-current="page">1</a></li>
+            <li><a href="#">2</a></li>
+            <li><a href="#">3</a></li>
+            <li><a href="#" aria-label="Siguiente"><i class="fa-solid fa-arrow-right"></i></a></li>
+          </ul>
+        </nav>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie">
+    <div class="marca">@uto<span>repuestos</span></div>
+
+    <div class="info">
+      <p>© 2026 &nbsp;@utorepuestos. Todos los derechos reservados.</p>
+      <nav aria-label="Información legal y contacto">
+        <a href="terminos.html">Términos</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://tiktok.com/" aria-label="TikTok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://wa.me/57XXXXXXXXXX" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

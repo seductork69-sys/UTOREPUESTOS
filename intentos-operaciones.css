@@ -1,0 +1,30 @@
+/* Botones para verificar y recuperar una operación iniciada. */
+.intento-operacion {
+    padding: .7rem .9rem;
+    border-left: .25rem solid #da6a24;
+    margin: .6rem 0;
+    background: #fff;
+    color: #16283b;
+}
+.intento-operacion p {
+    margin: 0 0 .45rem;
+}
+.btn-intento {
+    background: #fff;
+    color: #16283b;
+    border: 1px solid #5a6570;
+    border-radius: .45rem;
+    padding: .52rem .75rem;
+    margin: .15rem .45rem .15rem 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+.btn-intento:focus-visible {
+    outline: 2px solid #164c7d;
+    outline-offset: 2px;
+}
+.btn-intento:disabled {
+    opacity: .65;
+    cursor: wait;
+}

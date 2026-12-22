@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utorepuestos | Registro de Empresa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="inicio_tienda.css">
+  <link rel="stylesheet" href="inventario.css">
+  <link rel="stylesheet" href="registro_empresa.css">
+</head>
+<body>
+<div class="sitio">
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="encabezado">
+    <a href="inicio_tienda.html" class="logo" aria-label="Utorepuestos, inicio">
+      <img src="logo.png" alt="Utorepuestos">
+    </a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="inicio_tienda.html">Inicio</a></li>
+        <li><a href="inventario.php">Inventario</a></li>
+        <li><a href="ventas.html">Ventas</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="proveedores.php">Proveedores</a></li>
+        <li><a href="compras.html">Compras</a></li>
+        <li><a href="pqrs.html">PQR´S</a></li>
+      </ul>
+    </nav>
+    <a href="perfil.html" class="usuario" aria-label="Mi cuenta"><i class="fa-solid fa-user"></i></a>
+  </header>
+
+  <main class="contenido">
+    <div class="inventario registro">
+
+      <div class="titulo-pagina">
+        <h1>Registro de Empresa</h1>
+        <p>Registra tu taller o distribuidora y empieza a gestionar tu negocio</p>
+      </div>
+
+      <form class="form-registro" id="formRegistro">
+
+        <!-- ===== 1. TIPO DE EMPRESA ===== -->
+        <section class="seccion-form">
+          <h2><span class="num-paso">1</span> Tipo de empresa</h2>
+          <div class="tipos-empresa">
+            <label class="tipo-opcion">
+              <input type="radio" name="tipo" value="taller" checked>
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <div class="tipo-contenido">
+                <strong>Taller</strong>
+                <small>Servicios mecánicos, mantenimiento y reparación</small>
+              </div>
+            </label>
+            <label class="tipo-opcion">
+              <input type="radio" name="tipo" value="distribuidor">
+              <i class="fa-solid fa-warehouse"></i>
+              <div class="tipo-contenido">
+                <strong>Distribuidor</strong>
+                <small>Venta al por mayor y distribución de repuestos</small>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- ===== 2. DATOS DE LA EMPRESA ===== -->
+        <section class="seccion-form">
+          <h2><span class="num-paso">2</span> Datos de la empresa</h2>
+          <div class="campos">
+            <div class="campo">
+              <label for="nit">NIT <span class="req">*</span></label>
+              <input type="text" id="nit" name="nit" placeholder="900.123.456-1" required>
+            </div>
+            <div class="campo">
+              <label for="razon">Razón social <span class="req">*</span></label>
+              <input type="text" id="razon" name="razon" placeholder="Ej. Repuestos El Motor S.A.S." required>
+            </div>
+            <div class="campo">
+              <label for="antiguedad">Antigüedad (años) <span class="req">*</span></label>
+              <input type="number" id="antiguedad" name="antiguedad" min="0" max="100" placeholder="Ej. 5" required>
+            </div>
+            <div class="campo">
+              <label for="web">Sitio web (opcional)</label>
+              <input type="url" id="web" name="web" placeholder="https://www.tuempresa.com">
+            </div>
+            <div class="campo col-2">
+              <label for="descripcion">Descripción de la empresa</label>
+              <textarea id="descripcion" name="descripcion" placeholder="Cuéntanos a qué se dedica tu empresa, qué servicios ofrece, horarios, especialidades..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 3. UBICACIÓN ===== -->
+        <section class="seccion-form">
+          <h2><span class="num-paso">3</span> Ubicación</h2>
+          <div class="campos">
+            <div class="campo col-2">
+              <label for="direccion">Dirección <span class="req">*</span></label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input type="text" id="direccion" name="direccion" placeholder="Ej. Calle 45 # 23-10, Bogotá" style="flex:1;min-width:200px" required>
+                <button type="button" class="btn btn-importar" onclick="buscarPorDireccion()">
+                  <i class="fa-solid fa-magnifying-glass-location"></i> Ubicar en mapa
+                </button>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="ciudad">Ciudad <span class="req">*</span></label>
+              <input type="text" id="ciudad" name="ciudad" placeholder="Ej. Bogotá" required>
+            </div>
+            <div class="campo">
+              <label for="departamento">Departamento</label>
+              <select id="departamento" name="departamento">
+                <option value="">Selecciona...</option>
+                <option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option>
+                <option>Atlántico</option><option>Santander</option><option>Bolívar</option>
+                <option>Caldas</option><option>Risaralda</option><option>Quindío</option>
+                <option>Tolima</option><option>Huila</option><option>Nariño</option>
+                <option>Cauca</option><option>Boyacá</option><option>Meta</option>
+              </select>
+            </div>
+            <div class="campo col-2">
+              <label>Ubicación en el mapa <span class="req">*</span></label>
+              <div id="mapa"></div>
+              <p class="mapa-ayuda">
+                <i class="fa-solid fa-circle-info"></i>
+                Haz clic sobre el mapa para marcar la ubicación exacta, o escribe la dirección y presiona "Ubicar en mapa".
+              </p>
+              <input type="hidden" id="lat" name="lat">
+              <input type="hidden" id="lng" name="lng">
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 4. CONTACTO ===== -->
+        <section class="seccion-form">
+          <h2><span class="num-paso">4</span> Contacto</h2>
+          <div class="campos">
+            <div class="campo col-2">
+              <label for="correo">Correo electrónico <span class="req">*</span></label>
+              <input type="email" id="correo" name="correo" placeholder="contacto@tuempresa.com" required>
+            </div>
+            <div class="campo col-2">
+              <label>Teléfonos <span class="req">*</span></label>
+              <div class="lista-telefonos" id="listaTelefonos"></div>
+              <button type="button" class="btn-add-fila" onclick="agregarTelefono()">
+                <i class="fa-solid fa-plus"></i> Agregar otro teléfono
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 5. ADMINISTRADOR ===== -->
+        <section class="seccion-form">
+          <h2><span class="num-paso">5</span> Usuario administrador</h2>
+          <p class="ayuda-seccion">Este usuario tendrá acceso total al sistema y podrá crear y administrar empleados.</p>
+          <div class="campos">
+            <div class="campo">
+              <label for="adminNombre">Nombre completo <span class="req">*</span></label>
+              <input type="text" id="adminNombre" name="adminNombre" placeholder="Ej. Laura Martínez" required>
+            </div>
+            <div class="campo">
+              <label for="adminDocumento">Documento <span class="req">*</span></label>
+              <input type="text" id="adminDocumento" name="adminDocumento" placeholder="Ej. 52.134.567" required>
+            </div>
+            <div class="campo">
+              <label for="adminCorreo">Correo <span class="req">*</span></label>
+              <input type="email" id="adminCorreo" name="adminCorreo" placeholder="admin@tuempresa.com" required>
+            </div>
+            <div class="campo">
+              <label for="adminTelefono">Teléfono <span class="req">*</span></label>
+              <input type="tel" id="adminTelefono" name="adminTelefono" placeholder="300 123 4567" required>
+            </div>
+            <div class="campo">
+              <label for="adminUsuario">Usuario <span class="req">*</span></label>
+              <input type="text" id="adminUsuario" name="adminUsuario" placeholder="Ej. laura.martinez" required>
+            </div>
+            <div class="campo">
+              <label for="adminPassword">Contraseña <span class="req">*</span></label>
+              <div class="campo-password">
+                <input type="password" id="adminPassword" name="adminPassword" minlength="8" placeholder="Mínimo 8 caracteres" required>
+                <button type="button" class="toggle-pass" aria-label="Mostrar contraseña" onclick="togglePassword('adminPassword', this)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 6. EMPLEADOS ===== -->
+        <section class="seccion-form">
+          <h2><span class="num-paso">6</span> Empleados <small class="opcional">(opcional)</small></h2>
+          <p class="ayuda-seccion">Puedes agregar empleados ahora o hacerlo después desde tu panel de administración.</p>
+          <div class="lista-empleados" id="listaEmpleados"></div>
+          <button type="button" class="btn-add-fila" onclick="agregarEmpleado()">
+            <i class="fa-solid fa-user-plus"></i> Agregar empleado
+          </button>
+        </section>
+
+        <!-- ===== 7. CONFIRMACIÓN ===== -->
+        <section class="seccion-form">
+          <h2><span class="num-paso">7</span> Confirmación</h2>
+          <label class="terminos">
+            <input type="checkbox" id="acepto" required>
+            <span>Acepto los <a href="terminos.html">términos y condiciones</a> y la <a href="privacidad.html">política de privacidad</a> de Utorepuestos.</span>
+          </label>
+          <label class="terminos">
+            <input type="checkbox" id="notificaciones" checked>
+            <span>Deseo recibir notificaciones y novedades por correo.</span>
+          </label>
+        </section>
+
+        <div class="acciones-form">
+          <a href="inicio_tienda.html" class="btn btn-cancelar btn-grande">
+            <i class="fa-solid fa-xmark"></i> Cancelar
+          </a>
+          <button type="submit" class="btn btn-agregar btn-grande">
+            <i class="fa-solid fa-check"></i> Registrar empresa
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie">
+    <div class="marca">@uto<span>repuestos</span></div>
+    <div class="info">
+      <p>© 2026 &nbsp;@utorepuestos. Todos los derechos reservados.</p>
+      <nav aria-label="Información legal y contacto">
+        <a href="terminos.html">Términos</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="redes">
+      <a href="https://facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://tiktok.com/" aria-label="TikTok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://wa.me/57XXXXXXXXXX" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* =========================================================
+   MAPA
+   ========================================================= */
+let map, marker;
+
+document.addEventListener('DOMContentLoaded', () => {
+  map = L.map('mapa').setView([4.7110, -74.0721], 12); // Bogotá
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  map.on('click', e => ponerMarcador(e.latlng.lat, e.latlng.lng));
+
+  agregarTelefono(); // primer teléfono
+});
+
+function ponerMarcador(lat, lng) {
+  if (marker) {
+    marker.setLatLng([lat, lng]);
+  } else {
+    marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+    marker.on('dragend', () => {
+      const p = marker.getLatLng();
+      actualizarCoordenadas(p.lat, p.lng);
+      obtenerDireccion(p.lat, p.lng);
+    });
+  }
+  actualizarCoordenadas(lat, lng);
+  obtenerDireccion(lat, lng);
+}
+
+function actualizarCoordenadas(lat, lng) {
+  document.getElementById('lat').value = lat.toFixed(6);
+  document.getElementById('lng').value = lng.toFixed(6);
+}
+
+function obtenerDireccion(lat, lng) {
+  fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
+    headers: { 'Accept-Language': 'es' }
+  })
+    .then(r => r.json())
+    .then(data => {
+      if (data && data.display_name) {
+        const dir = document.getElementById('direccion');
+        if (!dir.value.trim()) dir.value = data.display_name;
+      }
+    })
+    .catch(err => console.warn('Geocodificación inversa falló:', err));
+}
+
+function buscarPorDireccion() {
+  const q = document.getElementById('direccion').value.trim();
+  if (!q) { alert('Escribe primero una dirección.'); return; }
+  fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`, {
+    headers: { 'Accept-Language': 'es' }
+  })
+    .then(r => r.json())
+    .then(data => {
+      if (data && data.length) {
+        const lat = parseFloat(data[0].lat);
+        const lng = parseFloat(data[0].lon);
+        map.setView([lat, lng], 16);
+        ponerMarcador(lat, lng);
+      } else {
+        alert('No se encontró la dirección. Intenta ser más específico o marca el punto en el mapa.');
+      }
+    })
+    .catch(() => alert('No se pudo buscar la dirección. Marca el punto directamente en el mapa.'));
+}
+
+/* =========================================================
+   TELÉFONOS DINÁMICOS
+   ========================================================= */
+function agregarTelefono(valor = '') {
+  const cont = document.getElementById('listaTelefonos');
+  const fila = document.createElement('div');
+  fila.className = 'telefono-fila';
+  fila.innerHTML = `
+    <input type="tel" placeholder="Ej. 300 123 4567" value="${valor}">
+    <select aria-label="Tipo de teléfono">
+      <option>Móvil</option>
+      <option>Fijo</option>
+      <option>WhatsApp</option>
+      <option>Oficina</option>
+    </select>
+    <button type="button" class="btn-quitar" aria-label="Quitar teléfono">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  `;
+  fila.querySelector('.btn-quitar').addEventListener('click', () => {
+    if (cont.children.length > 1) fila.remove();
+    else fila.querySelector('input').value = '';
+  });
+  cont.appendChild(fila);
+}
+
+/* =========================================================
+   EMPLEADOS DINÁMICOS
+   ========================================================= */
+let contadorEmpleados = 0;
+
+function agregarEmpleado() {
+  contadorEmpleados++;
+  const cont = document.getElementById('listaEmpleados');
+  const card = document.createElement('article');
+  card.className = 'empleado-card';
+  card.innerHTML = `
+    <div class="card-cabecera">
+      <strong><i class="fa-solid fa-user"></i> Empleado #${contadorEmpleados}</strong>
+      <button type="button" class="btn-quitar-empleado">
+        <i class="fa-solid fa-trash"></i> Eliminar
+      </button>
+    </div>
+    <div class="campos">
+      <div class="campo">
+        <label>Nombre completo <span class="req">*</span></label>
+        <input type="text" placeholder="Ej. Juan Pérez">
+      </div>
+      <div class="campo">
+        <label>Documento</label>
+        <input type="text" placeholder="Ej. 1.019.456.732">
+      </div>
+      <div class="campo">
+        <label>Cargo <span class="req">*</span></label>
+        <input type="text" placeholder="Ej. Mecánico, Cajero, Bodeguero...">
+      </div>
+      <div class="campo">
+        <label>Teléfono <span class="req">*</span></label>
+        <input type="tel" placeholder="Ej. 310 223 9988">
+      </div>
+      <div class="campo col-2">
+        <label>Dirección</label>
+        <input type="text" placeholder="Ej. Carrera 12 # 34-56">
+      </div>
+      <div class="campo">
+        <label>Usuario <span class="req">*</span></label>
+        <input type="text" placeholder="Ej. juan.perez">
+      </div>
+      <div class="campo">
+        <label>Rol</label>
+        <select>
+          <option>Empleado</option>
+          <option>Cajero</option>
+          <option>Mecánico</option>
+          <option>Bodeguero</option>
+          <option>Administrador</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Contraseña <span class="req">*</span></label>
+        <div class="campo-password">
+          <input type="password" placeholder="Mínimo 8 caracteres">
+          <button type="button" class="toggle-pass" aria-label="Mostrar contraseña">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <div class="campo">
+        <label>Confirmar contraseña <span class="req">*</span></label>
+        <div class="campo-password">
+          <input type="password" placeholder="Repite la contraseña">
+          <button type="button" class="toggle-pass" aria-label="Mostrar contraseña">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  card.querySelector('.btn-quitar-empleado').addEventListener('click', () => {
+    if (confirm('¿Eliminar este empleado del registro?')) card.remove();
+  });
+  card.querySelectorAll('.toggle-pass').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.parentElement.querySelector('input');
+      togglePasswordInput(input, btn);
+    });
+  });
+  cont.appendChild(card);
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* =========================================================
+   MOSTRAR / OCULTAR CONTRASEÑA
+   ========================================================= */
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  if (input) togglePasswordInput(input, btn);
+}
+function togglePasswordInput(input, btn) {
+  const isPass = input.type === 'password';
+  input.type = isPass ? 'text' : 'password';
+  const icon = btn.querySelector('i');
+  if (icon) {
+    icon.classList.toggle('fa-eye', !isPass);
+    icon.classList.toggle('fa-eye-slash', isPass);
+  }
+}
+
+/* =========================================================
+   ENVÍO DEL FORMULARIO
+   ========================================================= */
+document.getElementById('formRegistro').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const lat = document.getElementById('lat').value;
+  const lng = document.getElementById('lng').value;
+  if (!lat || !lng) {
+    alert('Por favor marca la ubicación de la empresa en el mapa.');
+    document.getElementById('mapa').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const pass = document.getElementById('adminPassword').value;
+  if (pass.length < 8) {
+    alert('La contraseña del administrador debe tener al menos 8 caracteres.');
+    return;
+  }
+
+  /* Aquí iría el envío real al backend.
+     Ejemplo:
+     const data = new FormData(this);
+     fetch('/api/empresas/registro', { method: 'POST', body: data })...
+  */
+  alert('¡Registro exitoso! Tu empresa fue creada. Ahora puedes iniciar sesión y gestionar empleados.');
+  // window.location.href = 'gestion_usuarios.html';
+});
+</script>
+</body>
+</html>

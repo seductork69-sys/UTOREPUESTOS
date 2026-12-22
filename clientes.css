@@ -1,0 +1,16 @@
+/* ===== Clientes  ===== */
+:root {
+  --azul: #2fa3d6;
+  --gris: #8a97a8;
+}
+
+/* Tarjeta de clientes inactivos */
+.t-inactivo .icono { background: var(--gris); }
+.t-inactivo strong { color: var(--azul); }
+
+/* Tabla de clientes */
+.tabla-clientes { min-width: 1100px; }
+.tabla-clientes td.correo { text-align: left; font-weight: 400; }
+.tabla-clientes td.fecha { white-space: nowrap; }
+.tabla-clientes td.total { font-weight: 800; }
+
